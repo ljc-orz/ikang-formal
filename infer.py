@@ -52,6 +52,10 @@ def parse_args() -> argparse.Namespace:
         help="Override the checkpoint image backend",
     )
     parser.add_argument("--device", default="auto")
+    parser.add_argument(
+        "--no-usex", action="store_true",
+        help="Set sex inputs to zero during inference",
+    )
     parser.add_argument("--max-batches", type=int, help="Debug/smoke-test limit")
     return parser.parse_args()
 
@@ -224,6 +228,7 @@ def main() -> int:
             amp_dtype,
             max_batches=args.max_batches,
             progress_desc=f"{target} {args.split} seed={seed}",
+            no_usex=args.no_usex,
         )
         validate_source_rows(
             source_rows,

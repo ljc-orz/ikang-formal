@@ -96,6 +96,7 @@ def train_one_epoch(
     max_batches: int | None = None,
     progress_desc: str | None = None,
     total_batches: int | None = None,
+    no_usex: bool = False,
 ) -> dict[str, float]:
     model.train()
     optimizer.zero_grad(set_to_none=True)
@@ -110,6 +111,8 @@ def train_one_epoch(
         images = images.to(device, non_blocking=True)
         ages = ages.to(device, non_blocking=True)
         sexes = sexes.to(device, non_blocking=True)
+        if no_usex:
+            sexes = torch.zeros_like(sexes)
         labels = labels.float().to(device, non_blocking=True)
         with _autocast(device, amp_dtype):
             logits = model(images, ages, sexes)
@@ -159,6 +162,7 @@ def evaluate_paired_eyes(
     max_batches: int | None = None,
     progress_desc: str | None = None,
     total_batches: int | None = None,
+    no_usex: bool = False,
 ) -> tuple[dict[str, float], dict[str, Any]]:
     """Predict each eye independently and calculate metrics from their mean."""
     model.eval()
@@ -176,6 +180,8 @@ def evaluate_paired_eyes(
         right = right.to(device, non_blocking=True)
         ages = ages.to(device, non_blocking=True)
         sexes = sexes.to(device, non_blocking=True)
+        if no_usex:
+            sexes = torch.zeros_like(sexes)
         labels = labels.float().to(device, non_blocking=True)
         valid = labels >= 0
         with _autocast(device, amp_dtype):
@@ -243,6 +249,7 @@ def infer_paired_logits(
     *,
     max_batches: int | None = None,
     progress_desc: str | None = None,
+    no_usex: bool = False,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Return parquet source rows and raw left/right logits."""
     model.eval()
@@ -256,6 +263,8 @@ def infer_paired_logits(
         right = right.to(device, non_blocking=True)
         ages = ages.to(device, non_blocking=True)
         sexes = sexes.to(device, non_blocking=True)
+        if no_usex:
+            sexes = torch.zeros_like(sexes)
         with _autocast(device, amp_dtype):
             left_logits = model(left, ages, sexes)
             right_logits = model(right, ages, sexes)

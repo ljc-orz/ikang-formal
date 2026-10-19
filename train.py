@@ -65,6 +65,10 @@ def parse_args() -> argparse.Namespace:
         help="Override the local pretrained checkpoint path",
     )
     parser.add_argument("--no-pretrained", action="store_true")
+    parser.add_argument(
+        "--no-usex", action="store_true",
+        help="Set sex inputs to zero during training and validation",
+    )
     parser.add_argument("--max-train-batches", type=int, help="Debug/smoke-test limit")
     parser.add_argument("--max-val-batches", type=int, help="Debug/smoke-test limit")
     parser.add_argument(
@@ -432,6 +436,7 @@ def train_target(
             args.max_train_batches,
             progress_desc=f"{target} train {epoch_number}/{max_epochs}",
             total_batches=train_batches,
+            no_usex=args.no_usex,
         )
         train_seconds = time.perf_counter() - train_started
         log_message(
@@ -448,6 +453,7 @@ def train_target(
             max_batches=args.max_val_batches,
             progress_desc=f"{target} validation {epoch_number}/{max_epochs}",
             total_batches=validation_batches,
+            no_usex=args.no_usex,
         )
         validation_seconds = time.perf_counter() - validation_started
         row: dict[str, Any] = {"epoch": epoch_number}

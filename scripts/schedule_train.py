@@ -64,6 +64,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         type=Path,
         help="Scheduler stdout/stderr directory (default: scheduler_logs/<time>)",
     )
+    parser.add_argument(
+        "--no-usex", action="store_true",
+        help="Set sex inputs to zero for every queued job",
+    )
     return parser.parse_args(argv)
 
 
@@ -129,13 +133,16 @@ def terminate_jobs(running: list[RunningJob]) -> None:
         item.log_stream.close()
 
 
-def build_command(program: Path, job: Job, gpu: int) -> list[str]:
+def build_command(
+    program: Path, job: Job, gpu: int, *, no_usex: bool = False
+) -> list[str]:
     """Build one scheduler-owned CUDA command."""
     return [
         sys.executable,
         "-u",
         str(program),
         *job.arguments,
+        *(["--no-usex"] if no_usex and "--no-usex" not in job.arguments else []),
         "--device",
         f"cuda:{gpu}",
     ]
@@ -183,7 +190,9 @@ def run(
                 job = pending.popleft()
                 log_path = log_dir / f"job-{job.number:04d}-gpu-{gpu}.log"
                 log_stream = log_path.open("w", encoding="utf-8")
-                command = build_command(program, job, gpu)
+                command = build_command(
+                    program, job, gpu, no_usex=getattr(args, "no_usex", False)
+                )
                 print(
                     f"start job={job.number} gpu={gpu} log={log_path} "
                     f"command={shlex.join(command)}",

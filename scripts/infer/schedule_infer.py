@@ -88,6 +88,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
             "(default: scheduler_logs/infer/<time>)"
         ),
     )
+    parser.add_argument(
+        "--no-usex", action="store_true",
+        help="Set sex inputs to zero for every queued inference job",
+    )
     return parser.parse_args(argv)
 
 
