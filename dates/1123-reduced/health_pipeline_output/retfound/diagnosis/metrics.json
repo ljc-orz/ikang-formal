@@ -1,0 +1,35 @@
+{
+  "fit": {
+    "patients": 30119.0,
+    "labeled_patients": 30119.0,
+    "healthy_patients": 5151.0,
+    "abnormal_patients": 24968.0,
+    "auroc": 0.7718695577786664,
+    "auprc": 0.9394724362810702,
+    "sensitivity": 0.7477571291252804,
+    "specificity": 0.6515239759270045,
+    "threshold": 0.4409841299057007
+  },
+  "calibration": {
+    "patients": 9956.0,
+    "labeled_patients": 9956.0,
+    "healthy_patients": 1839.0,
+    "abnormal_patients": 8117.0,
+    "auroc": 0.6643731967018782,
+    "auprc": 0.8918511231878623,
+    "sensitivity": 0.6345940618455094,
+    "specificity": 0.6133768352365416,
+    "threshold": 0.4409841299057007
+  },
+  "test": {
+    "patients": 9925.0,
+    "labeled_patients": 9925.0,
+    "healthy_patients": 1809.0,
+    "abnormal_patients": 8116.0,
+    "auroc": 0.6686655981360379,
+    "auprc": 0.8960871834676647,
+    "sensitivity": 0.6951700344997536,
+    "specificity": 0.5450525152017689,
+    "threshold": 0.4409841299057007
+  }
+}

@@ -1,0 +1,5 @@
+﻿indicator,low,high,unit,patients_with_this_range,patients_in_window,displayed_patients,normal_source_row,abnormal_source_row,normal_value,abnormal_value,normal_label,abnormal_label,value_gap,gap_fraction_of_reference_width
+fbg,3.9,6.1,mmol/L,4877,223,223,2167,8402,6.1,6.11,0,1,0.010000000000000675,0.004545454545454853
+hba1c,0.04,0.06,L/L,8864,837,600,117,75,0.06,0.061,0,1,0.0010000000000000009,0.05000000000000005
+bmi,18.5,23.99,BMI,4780,301,301,12508,1037,23.92,24.0,0,1,0.0799999999999983,0.0145719489981782
+wbc,3.5,9.5,10^9/L,9153,115,115,2067,243,9.5,9.51,0,1,0.009999999999999787,0.0016666666666666312

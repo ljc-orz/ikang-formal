@@ -1,0 +1,66 @@
+1123 结果导出
+=============
+
+1. 单指标表格
+
+打开 tables/单指标性能.xlsx。
+
+前两个工作表沿用 ../表一.xlsx 的布局，分别展示验证集和训练集。
+每格为逐 seed AUROC 的均值 [平均值的95% t CI]。
+另附 Mean±Std、Ensemble AUROC 工作表和完整原始统计。
+
+Mean、Std 和95% CI均由每个模型、指标、集合的50个 seed结果计算并核对。
+Ensemble AUROC是先平均50个 seed的患者预测概率后得到的结果，单独展示。
+不能把 Ensemble AUROC 与 seed均值的CI混在同一格解释。
+
+2. 整体健康表格和曲线
+
+打开 tables/整体健康性能.xlsx，或 figures/overall_health_table.png。
+只展示内部和外部验证集，模型为 ResNet50 和 RETFound。
+
+ROC曲线：figures/health_roc.png、figures/health_roc.pdf。
+PR曲线：figures/health_prc.png、figures/health_prc.pdf。
+
+整体指标直接使用 diagnosis 文件的 abnormal_probability 和真实健康标签计算，
+已核对与各模型的 metrics.json 一致。异常作为阳性，AUPRC沿用项目的
+average precision（AP）口径。它们不是16项单指标性能的平均值。
+
+3. 离线交互式 PCA
+
+用支持 JavaScript 的浏览器双击打开 pca/pca_validation_standalone.html。
+无需启动 Flask，无需联网；复制这个 HTML 单文件即可在其他机器查看。
+
+页面支持：
+- 切换内部验证集 / 外部验证集。
+- 按整体健康状态、真实性别编码、16个指标的真实标签着色。
+- 鼠标拖拽旋转、滚轮缩放、双击或按钮重置视角。
+- 调整点大小、单指标异常点直径倍率，并显示/隐藏两类患者。
+- 悬停查看 source_row、标签、年龄、性别编码和 PCA 坐标。
+
+PCA使用下载的 aggregated 文件中保存的 X_prime，不重新拟合。
+每个点是同一患者50个 seed的 PCA坐标均值，所有患者都保留。
+内部验证集9956人，外部验证集9925人。
+每个模型的内部/外部集使用相同的训练集 PCA，显示比例也保持一致。
+两个模型各自有一套 PCA，不应直接把它们的PC1/PC2/PC3当作相同方向。
+性别显示为编码0/1，语义映射不作猜测；标签通过 source_row 从 gt_data 对齐。
+页面优先使用WebGL，浏览器无法创建WebGL时使用Canvas绘制。
+
+pca/ 下的4个 .npz 文件保存各模型、各验证集的三维坐标及对应 source_row。
+
+4. 重新生成
+
+在项目根目录运行：
+
+  python dates/1123-reduced/workspace/build_results.py
+
+默认读取 workspace 上一级的下载结果，以及项目根目录的 gt_data。
+可通过 --results-root、--gt-dir、--output-dir 指定其他位置。
+不读取训练集 aggregated/train.pt。
+环境需要项目原有依赖和openpyxl；本次已将openpyxl安装在本目录 .deps 下。
+若未携带 .deps，可先执行：
+
+  python -m pip install --target dates/1123-reduced/workspace/.deps openpyxl==3.1.5
+
+assets/ 保存网页模板、样式、渲染器与交互代码。
+validation_summary.json 记录患者对齐、数值复核和PCA参数核对结果。
+qa_browser.py 可在安装了Firefox的Linux环境中检查离线网页并导出界面截图。

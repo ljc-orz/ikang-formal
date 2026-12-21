@@ -10,3 +10,7 @@ heatmap-vis-workspace/
 heatmap-real/
 heatmap-real-no-pts/
 heatmap-reports/
+gt_data/*.pt
+*.pt
+*.npz
+dates/1123-reduced/workspace/.deps/*

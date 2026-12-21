@@ -1,0 +1,288 @@
+{
+  "reference_parquet": "/DaTa/ljc_codes/ikang-formal/prepare_data/result_merged_wide_split_50000.parquet",
+  "extra_reference_parquet": "/DaTa/ljc_codes/ikang-formal/prepare_data/result_merged_wide_split_50000_extra.parquet",
+  "rows": 50000,
+  "indicators": [
+    "alt",
+    "bmi",
+    "fbg",
+    "hb",
+    "hba1c",
+    "hct",
+    "hdl_c",
+    "rbc",
+    "scr",
+    "tg",
+    "wbc",
+    "ldl_c",
+    "plt",
+    "tc",
+    "ua",
+    "urea"
+  ],
+  "source_row_definition": "zero-based physical row position in the reference Parquet; original order preserved",
+  "sources": {
+    "base": "datas.result_merged_wide_split_50000",
+    "wide": "datas.item_merged_wide",
+    "extra": {
+      "ldl_c": "datas_in_progress.lab_item_ldl_c",
+      "plt": "datas_in_progress.lab_item_plt",
+      "tc": "datas_in_progress.lab_item_tc",
+      "ua": "datas_in_progress.lab_item_ua",
+      "urea": "datas_in_progress.lab_item_urea"
+    }
+  },
+  "missing_records": {
+    "raw_record_found_wide": 0,
+    "raw_record_found_ldl_c": 0,
+    "raw_record_found_plt": 0,
+    "raw_record_found_tc": 0,
+    "raw_record_found_ua": 0,
+    "raw_record_found_urea": 0
+  },
+  "per_indicator": {
+    "alt": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "U/L": 50000
+      }
+    },
+    "bmi": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "BMI": 50000
+      }
+    },
+    "fbg": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    },
+    "hb": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "g/L": 50000
+      }
+    },
+    "hba1c": {
+      "patients": 50000,
+      "checkable_rows": 49968,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 32,
+      "stored_label_available": true,
+      "labels_compared": 49968,
+      "label_mismatches": 0,
+      "units": {
+        "L/L": 50000
+      }
+    },
+    "hct": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "L/L": 50000
+      }
+    },
+    "hdl_c": {
+      "patients": 50000,
+      "checkable_rows": 49996,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 4,
+      "stored_label_available": true,
+      "labels_compared": 49996,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    },
+    "rbc": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "10^12/L": 50000
+      }
+    },
+    "scr": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "μmol/L": 50000
+      }
+    },
+    "tg": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    },
+    "wbc": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "10^9/L": 50000
+      }
+    },
+    "ldl_c": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    },
+    "plt": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "10^9/L": 50000
+      }
+    },
+    "tc": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    },
+    "ua": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "umol/L": 50000
+      }
+    },
+    "urea": {
+      "patients": 50000,
+      "checkable_rows": 50000,
+      "missing_value": 0,
+      "missing_low": 0,
+      "missing_high": 0,
+      "nonnumeric_or_nonfinite_rows": 0,
+      "reversed_range_rows": 0,
+      "stored_label_available": true,
+      "labels_compared": 50000,
+      "label_mismatches": 0,
+      "units": {
+        "mmol/L": 50000
+      }
+    }
+  },
+  "label_rule": "0 if low <= value <= high else 1; missing/nonnumeric/nonfinite/reversed range => uncheckable",
+  "dates": "regdate_wide/regdate_<extra indicator> are copied source regdate, not verified lab or imaging timestamps",
+  "unit_conversion": "none; original per-record units and ranges preserved"
+}

@@ -1,0 +1,13 @@
+{
+  "delta_definition": "without sex minus with sex",
+  "old_indicator_probabilities": "recovered from per-seed mean logit and absolute eye difference, then averaged over eyes/seeds",
+  "health_bootstrap": {
+    "n": 1000,
+    "seed": 20261123,
+    "method": "class-stratified paired patient percentile bootstrap"
+  },
+  "sex_probe": "Fit StandardScaler, optional PCA3, and balanced logistic regression on internal validation; evaluate on external validation. Sex1 is positive. Each condition/model has its own fitted pipeline.",
+  "pca_probe": "PCA of per-patient seed-mean logits, fitted on iv after feature standardization, for consistent information comparison; differs from downloaded visualization PCA",
+  "single_indicator_delta_ci": "not calculated",
+  "scope": "one fitted checkpoint per model/condition; bootstrap does not measure retraining variation"
+}

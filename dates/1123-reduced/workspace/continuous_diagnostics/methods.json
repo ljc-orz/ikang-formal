@@ -1,0 +1,116 @@
+{
+  "training": "none; only frozen predictions and real values examined",
+  "raw_source": "/data15/data15_5/jiacong/ikang-formal/gt_data/physiology_values_and_ranges/physiology_values_and_ranges.parquet",
+  "raw_rows": 50000,
+  "closed_interval_labels_checked": 799964,
+  "old_label_mismatches": 0,
+  "zero_width_cells": 3453,
+  "reversed_range_cells": 36,
+  "patients_with_any_nonpositive_width": 3377,
+  "units": {
+    "alt": {
+      "U/L": 50000
+    },
+    "bmi": {
+      "BMI": 50000
+    },
+    "fbg": {
+      "mmol/L": 50000
+    },
+    "hb": {
+      "g/L": 50000
+    },
+    "hba1c": {
+      "L/L": 50000
+    },
+    "hct": {
+      "L/L": 50000
+    },
+    "hdl_c": {
+      "mmol/L": 50000
+    },
+    "rbc": {
+      "10^12/L": 50000
+    },
+    "scr": {
+      "μmol/L": 50000
+    },
+    "tg": {
+      "mmol/L": 50000
+    },
+    "wbc": {
+      "10^9/L": 50000
+    },
+    "ldl_c": {
+      "mmol/L": 50000
+    },
+    "plt": {
+      "10^9/L": 50000
+    },
+    "tc": {
+      "mmol/L": 50000
+    },
+    "ua": {
+      "umol/L": 50000
+    },
+    "urea": {
+      "mmol/L": 50000
+    }
+  },
+  "patient_alignment": [
+    {
+      "split": "internal_validation",
+      "patients": 9956,
+      "labels_match_gt": true,
+      "all_valid": 9280,
+      "unknown": 167
+    },
+    {
+      "split": "external_validation",
+      "patients": 9925,
+      "labels_match_gt": true,
+      "all_valid": 9243,
+      "unknown": 169
+    }
+  ],
+  "normalized_value": "z=(value-low)/(high-low), valid only for finite high>low",
+  "exceedance": "max(-z,z-1,0); units are fractions of that patient's reference interval width, not clinical severity",
+  "near_boundary_definition": "0 < exceedance <= 0.05; other cutoffs are exploratory mathematical fractions, not clinical cutoffs",
+  "binning_precision": "normalized exceedance rounded to 12 decimal places before comparisons; original values, range boundaries and labels unchanged",
+  "subgroup_design": "abnormal subgroup vs fixed in-range controls; borderline positives are excluded, never relabeled healthy",
+  "unreliable_ranges": "zero or negative width excluded from distance normalization, never repaired or replaced",
+  "unknown_health_rule": "if no reliable abnormality but some invalid range exists, health status is unknown, not normal",
+  "source_date_comparison": [
+    {
+      "indicator": "ldl_c",
+      "comparable": 50000,
+      "different_dates": 0,
+      "max_absolute_days": 0
+    },
+    {
+      "indicator": "plt",
+      "comparable": 50000,
+      "different_dates": 0,
+      "max_absolute_days": 0
+    },
+    {
+      "indicator": "tc",
+      "comparable": 50000,
+      "different_dates": 0,
+      "max_absolute_days": 0
+    },
+    {
+      "indicator": "ua",
+      "comparable": 50000,
+      "different_dates": 0,
+      "max_absolute_days": 0
+    },
+    {
+      "indicator": "urea",
+      "comparable": 50000,
+      "different_dates": 0,
+      "max_absolute_days": 0
+    }
+  ],
+  "note": "source regdate is not verified blood draw or imaging time; pooled correlations and AUCs do not control demographics or hospital"
+}

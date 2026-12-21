@@ -1,0 +1,162 @@
+[
+  {
+    "mode": "health",
+    "image": "pca_iv_health.png",
+    "split": "iv",
+    "description": "内部验证集 · 9,956 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "健康 1,839 (18.47%) · 异常 8,117 (81.53%)",
+      "健康 1,839 (18.47%) · 异常 8,117 (81.53%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mode": "sex",
+    "image": "pca_iv_sex.png",
+    "split": "iv",
+    "description": "内部验证集 · 9,956 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "性别 0 5,532 (55.56%) · 性别 1 4,424 (44.44%)",
+      "性别 0 5,532 (55.56%) · 性别 1 4,424 (44.44%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mode": "indicator",
+    "image": "pca_iv_indicator.png",
+    "split": "iv",
+    "description": "内部验证集 · 9,956 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "scr · 0 正常 9,837 (98.80%) · 1 异常 119 (1.20%)",
+      "scr · 0 正常 9,837 (98.80%) · 1 异常 119 (1.20%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mode": "health",
+    "image": "pca_ev_health.png",
+    "split": "ev",
+    "description": "外部验证集 · 9,925 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "健康 1,809 (18.23%) · 异常 8,116 (81.77%)",
+      "健康 1,809 (18.23%) · 异常 8,116 (81.77%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mode": "sex",
+    "image": "pca_ev_sex.png",
+    "split": "ev",
+    "description": "外部验证集 · 9,925 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "性别 0 5,211 (52.50%) · 性别 1 4,714 (47.50%)",
+      "性别 0 5,211 (52.50%) · 性别 1 4,714 (47.50%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mode": "indicator",
+    "image": "pca_ev_indicator.png",
+    "split": "ev",
+    "description": "外部验证集 · 9,925 名患者 · 原始16维平均 logits 的三维 PCA · ResNet50 与 RETFound",
+    "counts": [
+      "scr · 0 正常 9,803 (98.77%) · 1 异常 122 (1.23%)",
+      "scr · 0 正常 9,803 (98.77%) · 1 异常 122 (1.23%)"
+    ],
+    "canvases": [
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      },
+      {
+        "width": 757,
+        "height": 700,
+        "renderer": "canvas2d",
+        "lost": false,
+        "error": 0
+      }
+    ]
+  },
+  {
+    "mouse_drag_rotation": "PASS",
+    "image": "pca_ev_rotated.png"
+  }
+]

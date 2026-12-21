@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1123 · 验证集 PCA 三维交互图</title>
+  <style>__CSS__</style>
+  <style>
+    .page-header { align-items: flex-start; flex-direction: column; }
+    .description { max-width: 1100px; font-size: 16px; }
+    .controls { justify-content: flex-start; width: 100%; }
+    .controls, .count, .legend, footer { font-size: 14px; }
+    .variance { margin: 5px 0 0; font-size: 14px; color: #526783; }
+    .basis-note { margin: 10px 0 20px; line-height: 1.6; color: #526177; font-size: 14px; }
+    .viewport { touch-action: none; }
+    .split-control { font-weight: 650; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">1123 · VALIDATION PCA EXPLORER</p>
+      <h1>内部与外部验证集 · 三维 PCA</h1>
+      <p id="description" class="description">正在加载内嵌数据……</p>
+    </div>
+    <section class="controls" aria-label="显示选项">
+      <label class="split-control">数据集
+        <select id="split-select"><option value="iv">内部验证集</option><option value="ev">外部验证集</option></select>
+      </label>
+      <span class="control-separator"></span>
+      <span class="control-label">着色</span>
+      <label><input name="color-by" type="radio" value="health" checked> 健康状态</label>
+      <label><input name="color-by" type="radio" value="sex"> 性别编码</label>
+      <label><input name="color-by" type="radio" value="indicator"> 指标标签</label>
+      <select id="indicator-select" aria-label="选择生理指标" disabled></select>
+      <span class="control-separator"></span>
+      <label><input id="show-class-0" type="checkbox" checked> <span id="class-0-label">健康</span></label>
+      <label><input id="show-class-1" type="checkbox" checked> <span id="class-1-label">异常</span></label>
+      <label class="size-control">点大小 <input id="point-size" type="range" min="1" max="8" step="0.5" value="2.5"></label>
+      <label class="ratio-control is-disabled" id="class-ratio-control">异常点直径倍率
+        <input id="class-1-size-ratio" type="range" min="0.25" max="8" step="0.25" value="1" disabled>
+        <output id="class-1-size-ratio-value">1×</output>
+      </label>
+      <button id="reset-view" type="button">重置视角</button>
+    </section>
+  </header>
+  <p class="basis-note">使用聚合文件中已保存的 PCA：每个模型均在训练集拟合，内部与外部集只做投影；每个点为一位患者50个 seed 坐标的均值。两个模型各有一套 PCA，PC1 等轴不可直接跨模型等同解释。性别值按原始编码0/1显示。</p>
+  <section id="plots" class="plot-grid" aria-live="polite"></section>
+  <footer>鼠标拖拽旋转 · 滚轮缩放 · 双击重置 · 悬停查看患者 source_row、真实标签、年龄与性别编码 · 全部患者均保留</footer>
+</main>
+<template id="plot-template">
+  <article class="plot-card">
+    <div class="card-heading">
+      <div><h2></h2><p class="count"></p><p class="variance"></p></div>
+      <div class="legend">
+        <span><i class="dot legend-dot-0"></i><b class="legend-label-0">健康</b></span>
+        <span><i class="dot legend-dot-1"></i><b class="legend-label-1">异常</b></span>
+      </div>
+    </div>
+    <div class="viewport">
+      <canvas class="webgl-canvas"></canvas><canvas class="overlay-canvas"></canvas>
+      <div class="tooltip" hidden></div><div class="loading">正在绘制……</div>
+    </div>
+  </article>
+</template>
+<script id="pca-data" type="application/json">__DATA__</script>
+<script>__JS__</script>
+</body>
+</html>

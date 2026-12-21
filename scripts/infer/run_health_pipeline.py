@@ -9,26 +9,17 @@ from pathlib import Path
 
 
 # ======================== 只需要修改下面四个路径 ========================
-FIT_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infers/retfound_dali_balanced_tr")          # 训练集的 alt/bmi/... 根目录
-INTERNAL_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infers/retfound_dali_balanced_iv")     # 内部验证集的 alt/bmi/... 根目录
-EXTERNAL_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infers/retfound_dali_balanced_ev")     # 外部验证集的 alt/bmi/... 根目录
-OUTPUT_DIR: Path | None = Path("/DaTa/ljc_data/preds/retfound_dali_balanced")                   # 聚合结果、模型和评估结果目录
+FIT_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infer/retfound_combined/no_usex/dali_balanced_tr")          # 训练集的 alt/bmi/... 根目录
+INTERNAL_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infer/retfound_combined/no_usex/dali_balanced_iv")     # 内部验证集的 alt/bmi/... 根目录
+EXTERNAL_PREDICTIONS_DIR: Path | None = Path("/DaTa/ljc_data/infer/retfound_combined/no_usex/dali_balanced_ev")     # 外部验证集的 alt/bmi/... 根目录
+OUTPUT_DIR: Path | None = Path("/DaTa/ljc_data/dates/1123/health_pipeline_output/retfound")                   # 聚合结果、模型和评估结果目录
 # ========================================================================
 
 
 # 一般不需要修改以下设置。
 INDICATORS = (
-    "alt",
-    "bmi",
-    "fbg",
-    "hb",
-    "hba1c",
-    "hct",
-    "hdl_c",
-    "rbc",
-    "scr",
-    "tg",
-    "wbc",
+    "alt", "bmi", "fbg", "hb", "hba1c", "hct", "hdl_c",
+    "rbc", "scr", "tg", "wbc", "ldl_c", "plt", "tc", "ua", "urea",
 )
 FIRST_SEED = 2026
 LAST_SEED = 2075

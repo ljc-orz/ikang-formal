@@ -1,0 +1,6130 @@
+[
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/aggregated/external_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9925,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/aggregated/internal_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9956,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/resnet50/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/aggregated/external_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9925,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/aggregated/internal_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9956,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "dates/1123-reduced/health_pipeline_output/retfound/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/resnet/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/resnet/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/resnet/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "example_results/resnet/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/retfound/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/retfound/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "example_results/retfound/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          35
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "example_results/retfound/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          11
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "str",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "gt_data/external_validation.pt",
+    "fields": {
+      "format": "str",
+      "split": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.int8"
+      },
+      "indicators": "tuple",
+      "indicator_to_index": "dict",
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "label_encoding": "dict",
+      "sex_encoding": "str",
+      "source_files": "dict",
+      "source_parquet_by_indicator": "dict",
+      "overall_health_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "overall_valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "overall_label_encoding": "dict",
+      "overall_label_source_file": "str"
+    }
+  },
+  {
+    "path": "gt_data/internal_validation.pt",
+    "fields": {
+      "format": "str",
+      "split": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.int8"
+      },
+      "indicators": "tuple",
+      "indicator_to_index": "dict",
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "label_encoding": "dict",
+      "sex_encoding": "str",
+      "source_files": "dict",
+      "source_parquet_by_indicator": "dict",
+      "overall_health_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "overall_valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "overall_label_encoding": "dict",
+      "overall_label_source_file": "str"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_alt_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_bmi_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_fbg_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_hb_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_hba1c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_hct_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_hdl_c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_ldl_c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_plt_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_rbc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_scr_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_tc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_tg_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_ua_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_urea_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/resnet_wbc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_alt_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_bmi_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_fbg_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_hb_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_hba1c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_hct_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_hdl_c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_ldl_c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_plt_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_rbc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_scr_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_tc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_tg_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_ua_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_urea_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-resnet-heatmap/result_wbc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_alt_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_alt_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_bmi_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_bmi_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_fbg_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_fbg_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hb_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hb_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hba1c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hba1c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hct_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hct_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hdl_c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_hdl_c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_ldl_c_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_ldl_c_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_plt_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_plt_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_rbc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_rbc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_scr_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_scr_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_tc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_tc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_tg_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_tg_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_ua_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_ua_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_urea_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_urea_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_wbc_external.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9925,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-real/10-10-retfound-heatmap/result_wbc_internal.pt",
+    "fields": {
+      "format": "str",
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "heatmaps": "dict",
+      "logits": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.float32"
+      },
+      "predictions": {
+        "shape": [
+          9956,
+          2
+        ],
+        "dtype": "torch.uint8"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int8"
+      },
+      "age": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int16"
+      },
+      "sex": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.uint8"
+      },
+      "eye_order": "tuple",
+      "target": "str",
+      "split": "str",
+      "seed": "int",
+      "transform": "str",
+      "data_backend": "str",
+      "checkpoint": "str",
+      "source_parquet": "str",
+      "backbone": "str",
+      "decision_threshold": "float",
+      "explanation_target": "str",
+      "heatmap_normalization": "str",
+      "native_resolution": "bool",
+      "storage_dtype": "str",
+      "amp": "str",
+      "image_size": "int"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/aggregated/external_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9925,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/aggregated/internal_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9956,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/resnet50_dali_balanced/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/aggregated/external_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9925,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/aggregated/internal_validation.pt",
+    "fields": {
+      "X": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "X_prime": {
+        "shape": [
+          50,
+          9956,
+          3
+        ],
+        "dtype": "torch.float32"
+      },
+      "left_right_abs_difference": {
+        "shape": [
+          50,
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "eye": "str",
+      "split": "str",
+      "transform": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "checkpoints": "dict",
+      "reducer": "dict"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/diagnosis/calibration_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9956
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9956,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/diagnosis/fit_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          30119
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          30119,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/diagnosis/health_diagnosis_model.pt",
+    "fields": {
+      "format_version": "int",
+      "indicators": "tuple",
+      "feature_names": "tuple",
+      "feature_mean": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "feature_scale": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_weight": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.float32"
+      },
+      "classifier_bias": "float",
+      "decision_threshold": "float",
+      "health_reference": "dict",
+      "fit_file": "str",
+      "calibration_file": "str",
+      "test_file": "str"
+    }
+  },
+  {
+    "path": "heatmap-reports/fit/retfound_dali_balanced/diagnosis/test_predictions.pt",
+    "fields": {
+      "source_row": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "labels": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "valid_label": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.bool"
+      },
+      "abnormal_probability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "prediction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.int64"
+      },
+      "health_distance": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "outside_fraction": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_instability": {
+        "shape": [
+          9925
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_logits": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "tta_standard_deviation": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "mean_eye_difference": {
+        "shape": [
+          9925,
+          16
+        ],
+        "dtype": "torch.float32"
+      },
+      "indicators": "tuple",
+      "targets": "tuple",
+      "seeds": {
+        "shape": [
+          50
+        ],
+        "dtype": "torch.int64"
+      },
+      "eye": "str",
+      "split": "str",
+      "source_parquet": "NoneType",
+      "source_parquets": "dict",
+      "decision_threshold": "float"
+    }
+  }
+]

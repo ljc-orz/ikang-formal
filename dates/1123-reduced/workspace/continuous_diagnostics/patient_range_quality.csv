@@ -1,0 +1,4 @@
+﻿split,patients,patients_with_any_bad_range,positive_width_on_all16,confirmed_abnormal_from_valid_ranges,confirmed_all_normal,unknown_without_reliable_positive,unknown_originally_abnormal
+train,30119,2019,28100,24287,5151,681,681
+external_validation,9925,682,9243,7947,1809,169,169
+internal_validation,9956,676,9280,7950,1839,167,167

@@ -1,0 +1,135 @@
+{
+  "indicator_validation": {
+    "summary_rows_verified": 96,
+    "per_seed_rows": 4800,
+    "indicators": [
+      "alt",
+      "bmi",
+      "fbg",
+      "hb",
+      "hba1c",
+      "hct",
+      "hdl_c",
+      "rbc",
+      "scr",
+      "tg",
+      "wbc",
+      "ldl_c",
+      "plt",
+      "tc",
+      "ua",
+      "urea"
+    ]
+  },
+  "patient_and_pca_validation": {
+    "resnet50/iv": {
+      "patients": 9956,
+      "seeds": 50,
+      "max_mean_logits_error": 0.0,
+      "max_pca_projection_error": 1.9073486328125e-06,
+      "gt_health_labels_match": true,
+      "pca_source": "mean over seeds of saved aggregated X_prime",
+      "pca_fit_scope": "joint",
+      "pca_training_reference": "/DaTa/ljc_data/dates/1123/health_pipeline_output/resnet50/aggregated/train.pt"
+    },
+    "retfound/iv": {
+      "patients": 9956,
+      "seeds": 50,
+      "max_mean_logits_error": 0.0,
+      "max_pca_projection_error": 1.9073486328125e-06,
+      "gt_health_labels_match": true,
+      "pca_source": "mean over seeds of saved aggregated X_prime",
+      "pca_fit_scope": "joint",
+      "pca_training_reference": "/DaTa/ljc_data/dates/1123/health_pipeline_output/retfound/aggregated/train.pt"
+    },
+    "resnet50/ev": {
+      "patients": 9925,
+      "seeds": 50,
+      "max_mean_logits_error": 0.0,
+      "max_pca_projection_error": 1.430511474609375e-06,
+      "gt_health_labels_match": true,
+      "pca_source": "mean over seeds of saved aggregated X_prime",
+      "pca_fit_scope": "joint",
+      "pca_training_reference": "/DaTa/ljc_data/dates/1123/health_pipeline_output/resnet50/aggregated/train.pt"
+    },
+    "retfound/ev": {
+      "patients": 9925,
+      "seeds": 50,
+      "max_mean_logits_error": 0.0,
+      "max_pca_projection_error": 1.9073486328125e-06,
+      "gt_health_labels_match": true,
+      "pca_source": "mean over seeds of saved aggregated X_prime",
+      "pca_fit_scope": "joint",
+      "pca_training_reference": "/DaTa/ljc_data/dates/1123/health_pipeline_output/retfound/aggregated/train.pt"
+    }
+  },
+  "health_metrics": [
+    {
+      "model": "resnet50",
+      "split": "iv",
+      "dataset": "内部验证集",
+      "patients": 9956,
+      "healthy_patients": 1839,
+      "abnormal_patients": 8117,
+      "auroc": 0.6687829428807068,
+      "auprc": 0.8891158313399218,
+      "sensitivity": 0.6321300973265985,
+      "specificity": 0.6237085372485046,
+      "threshold": 0.5062430500984192
+    },
+    {
+      "model": "resnet50",
+      "split": "ev",
+      "dataset": "外部验证集",
+      "patients": 9925,
+      "healthy_patients": 1809,
+      "abnormal_patients": 8116,
+      "auroc": 0.6798445072703402,
+      "auprc": 0.896785185122498,
+      "sensitivity": 0.6391079349433219,
+      "specificity": 0.6451077943615257,
+      "threshold": 0.5062430500984192
+    },
+    {
+      "model": "retfound",
+      "split": "iv",
+      "dataset": "内部验证集",
+      "patients": 9956,
+      "healthy_patients": 1839,
+      "abnormal_patients": 8117,
+      "auroc": 0.6643731967018782,
+      "auprc": 0.8918511231878623,
+      "sensitivity": 0.6345940618455094,
+      "specificity": 0.6133768352365416,
+      "threshold": 0.4409841299057007
+    },
+    {
+      "model": "retfound",
+      "split": "ev",
+      "dataset": "外部验证集",
+      "patients": 9925,
+      "healthy_patients": 1809,
+      "abnormal_patients": 8116,
+      "auroc": 0.6686655981360379,
+      "auprc": 0.8960871834676647,
+      "sensitivity": 0.6951700344997536,
+      "specificity": 0.5450525152017689,
+      "threshold": 0.4409841299057007
+    }
+  ],
+  "pca_explained_variance_ratio": {
+    "resnet50": [
+      0.5448620319366455,
+      0.19074739515781403,
+      0.06912124156951904
+    ],
+    "retfound": [
+      0.36519694328308105,
+      0.15058313310146332,
+      0.10416612029075623
+    ]
+  },
+  "indicator_ci": "Student t interval of per-seed AUROC mean; ensemble shown separately",
+  "health_auprc": "average_precision_score, matching original metrics.json",
+  "training_aggregate_required": false
+}

@@ -1,0 +1,11 @@
+{
+  "training": "none; no new model, PCA, covariance or calibration model fitted",
+  "pt_files_inspected": 98,
+  "tta_subsets_per_budget": 10,
+  "tta_subset_seed": 20261123,
+  "frozen_head": "ablate standardized features to their stored training mean, leaving coefficients and threshold unchanged",
+  "ecdf": "unlabeled per-indicator empirical CDF from internal validation; no labels used to choose scales",
+  "scope": "exploratory fixed-prediction diagnostics; no held-out rule selection or prospective performance claim",
+  "alternate_targets": "descriptive endpoint changes, not improvements on the original all16 endpoint",
+  "continuous_values": "field inventory recorded; prediction logits are not true laboratory values"
+}
