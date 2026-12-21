@@ -40,7 +40,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--targets", nargs="+", required=True, help="result_* names")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
-    parser.add_argument("--classification-mode", choices=("binary", "three-class"))
+    parser.add_argument("--classification-mode", choices=("binary", "three-class", "regression"))
     parser.add_argument("--extra-parquet-dir", type=Path, help="Directory containing result_{indicator}.parquet")
     parser.add_argument("--device", default="auto", help="auto, cpu, cuda, or cuda:N")
     parser.add_argument("--epochs", type=int)
@@ -140,6 +140,8 @@ def build_training_loader(
     """Build the exact training input pipeline used by the training loop."""
     data = config["data"]
     training = config["training"]
+    if classification_mode(config) == "regression":
+        data["train_sampling"] = "natural"
     if label_source is None:
         label_source = build_label_source(config, target)
     counts = count_target_values(data_dir, data["train_split"], target, label_source)
@@ -204,6 +206,8 @@ def build_training_loader(
 def make_criterion(
     config: dict[str, Any], counts: dict[int, int], device: torch.device
 ) -> tuple[nn.Module, float]:
+    if classification_mode(config) == "regression":
+        return nn.SmoothL1Loss(beta=1.0), 1.0
     if classification_mode(config) == "three-class":
         # CE uses class indices; binary pos_weight has no meaning here.
         return nn.CrossEntropyLoss(ignore_index=-1), 1.0
@@ -296,8 +300,9 @@ def train_target(
     data = config["data"]
     training = config["training"]
     three_class = classification_mode(config) == "three-class"
+    regression = classification_mode(config) == "regression"
     label_source = build_label_source(config, target)
-    if three_class:
+    if three_class or regression:
         config["checkpoint"].update(primary_metric="val_loss", secondary_metric="val_loss", mode="min")
         data["extra_parquet_dir"] = str(label_source.path.parent)
     train_loader, counts, data_backend, train_sampling = build_training_loader(
@@ -411,7 +416,7 @@ def train_target(
         f"train_sampling={train_sampling} "
         f"classification_mode={classification_mode(config)} "
         f"train_counts={counts} validation_counts={validation_counts} "
-        + ("loss=CrossEntropyLoss " if three_class else f"pos_weight={pos_weight:.6g} ")
+        + ("loss=SmoothL1Loss " if regression else "loss=CrossEntropyLoss " if three_class else f"pos_weight={pos_weight:.6g} ")
         + f"trainable={trainable:,}/{total:,} "
         f"batch_size={batch_size} accumulation_steps="
         f"{training['gradient_accumulation_steps']} output_dir={target_dir}",
@@ -531,7 +536,8 @@ def train_target(
             "metrics": row,
             "label_counts": counts,
             "classification_mode": classification_mode(config),
-            "class_names": CLASS_NAMES if three_class else ("normal", "abnormal"),
+            "class_names": None if regression else CLASS_NAMES if three_class else ("normal", "abnormal"),
+            "target_normalization": "(itemresult - normallowvalue) / (normalhighvalue - normallowvalue)" if regression else None,
             "label_source_parquet": str(label_source.path) if label_source is not None else None,
         }
         log_message(

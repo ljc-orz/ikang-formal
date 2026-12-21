@@ -194,6 +194,7 @@ def main() -> int:
     target = str(checkpoint["target"])
     data = config["data"]
     three_class = classification_mode(config) == "three-class"
+    regression = classification_mode(config) == "regression"
     if args.extra_parquet_dir is not None:
         data["extra_parquet_dir"] = str(args.extra_parquet_dir)
     label_source = build_label_source(config, target)
@@ -240,7 +241,7 @@ def main() -> int:
             max_batches=args.max_batches,
             progress_desc=f"{target} {args.split} seed={seed}",
             no_usex=args.no_usex,
-            return_labels=three_class,
+            return_labels=three_class or regression,
         )
         source_rows, logits = result[:2]
         validate_source_rows(
@@ -267,10 +268,18 @@ def main() -> int:
             }
             if three_class else {}
         )
+        if regression:
+            classification_metadata = {
+                "classification_mode": "regression",
+                "labels": result[2].to(dtype=torch.float32),
+                "valid_label": torch.isfinite(result[2]),
+                "label_source_parquet": str(label_source.path),
+                "target_normalization": "(itemresult - normallowvalue) / (normalhighvalue - normallowvalue)",
+            }
         atomic_save(
             {
                 "source_row": source_rows,
-                "logits": logits,
+                **({"predictions": logits} if regression else {"logits": logits}),
                 "eye_order": ("left", "right"),
                 "seed": seed,
                 "target": target,
@@ -284,7 +293,7 @@ def main() -> int:
         )
         print(
             f"saved seed={seed} patients={source_rows.numel()} "
-            f"logits={tuple(logits.shape)} output={output.resolve()}",
+            f"{'predictions' if regression else 'logits'}={tuple(logits.shape)} output={output.resolve()}",
             flush=True,
         )
     return 0

@@ -11,6 +11,9 @@ from sklearn.metrics import (
     roc_auc_score,
     roc_curve,
     precision_recall_fscore_support,
+    mean_absolute_error,
+    mean_squared_error,
+    r2_score,
 )
 
 
@@ -99,4 +102,20 @@ def multiclass_metrics(targets: np.ndarray, probabilities: np.ndarray) -> dict[s
     metrics["macro_auroc"] = float(np.mean(aucs))
     metrics["macro_auprc"] = float(np.mean(aps))
     return metrics
+
+
+def regression_metrics(targets: np.ndarray, predictions: np.ndarray) -> dict[str, float]:
+    targets = np.asarray(targets, dtype=np.float64)
+    predictions = np.asarray(predictions, dtype=np.float64)
+    if targets.ndim != 1 or predictions.shape != targets.shape:
+        raise ValueError("regression targets and predictions must be matching vectors")
+    if not len(targets):
+        return dict.fromkeys(("mae", "rmse", "r2"), math.nan)
+    if not np.isfinite(targets).all() or not np.isfinite(predictions).all():
+        raise ValueError("regression metrics require finite targets and predictions")
+    return {
+        "mae": float(mean_absolute_error(targets, predictions)),
+        "rmse": float(np.sqrt(mean_squared_error(targets, predictions))),
+        "r2": float(r2_score(targets, predictions)) if len(targets) >= 2 and np.ptp(targets) > 0 else math.nan,
+    }
 

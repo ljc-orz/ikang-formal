@@ -20,7 +20,7 @@ from rich.progress import (
 )
 from torch import nn
 
-from .metrics import binary_metrics, multiclass_metrics
+from .metrics import binary_metrics, multiclass_metrics, regression_metrics
 
 
 def _autocast(device: torch.device, amp_dtype: torch.dtype | None):
@@ -106,6 +106,7 @@ def train_one_epoch(
     sample_count = 0
     pending = 0
     three_class = isinstance(criterion, nn.CrossEntropyLoss)
+    regression = isinstance(criterion, nn.SmoothL1Loss)
 
     progress_batches = _progress_batches(loader, progress_desc, max_batches, total_batches)
     for progress, task_id, (images, ages, sexes, labels) in progress_batches:
@@ -129,7 +130,7 @@ def train_one_epoch(
         sample_count += batch_size
         targets.append(labels.detach().cpu().numpy())
         scores = logits.detach().float()
-        probabilities.append((scores.softmax(dim=1) if three_class else scores.sigmoid()).cpu().numpy())
+        probabilities.append((scores if regression else scores.softmax(dim=1) if three_class else scores.sigmoid()).cpu().numpy())
         progress.update(
             task_id,
             advance=1,
@@ -149,7 +150,7 @@ def train_one_epoch(
         )
     if sample_count == 0:
         raise RuntimeError("training loader produced no labeled samples")
-    metric_function = multiclass_metrics if three_class else binary_metrics
+    metric_function = regression_metrics if regression else multiclass_metrics if three_class else binary_metrics
     metrics = metric_function(np.concatenate(targets), np.concatenate(probabilities))
     return {"loss": loss_sum / sample_count, **metrics}
 
@@ -170,6 +171,7 @@ def evaluate_paired_eyes(
     """Predict each eye independently and calculate metrics from their mean."""
     model.eval()
     three_class = isinstance(criterion, nn.CrossEntropyLoss)
+    regression = isinstance(criterion, nn.SmoothL1Loss)
     targets: list[np.ndarray] = []
     left_probabilities: list[np.ndarray] = []
     right_probabilities: list[np.ndarray] = []
@@ -187,7 +189,7 @@ def evaluate_paired_eyes(
         if no_usex:
             sexes = torch.zeros_like(sexes)
         labels = labels.to(device, dtype=torch.long if three_class else torch.float32, non_blocking=True)
-        valid = labels >= 0
+        valid = torch.isfinite(labels) if regression else labels >= 0
         with _autocast(device, amp_dtype):
             left_logits = model(left, ages, sexes)
             right_logits = model(right, ages, sexes)
@@ -206,8 +208,8 @@ def evaluate_paired_eyes(
         targets.append(labels.cpu().numpy())
         left_scores = left_logits.float()
         right_scores = right_logits.float()
-        left_probabilities.append((left_scores.softmax(dim=1) if three_class else left_scores.sigmoid()).cpu().numpy())
-        right_probabilities.append((right_scores.softmax(dim=1) if three_class else right_scores.sigmoid()).cpu().numpy())
+        left_probabilities.append((left_scores if regression else left_scores.softmax(dim=1) if three_class else left_scores.sigmoid()).cpu().numpy())
+        right_probabilities.append((right_scores if regression else right_scores.softmax(dim=1) if three_class else right_scores.sigmoid()).cpu().numpy())
         patient_ids.extend(str(item) for item in ids)
         patient_count += batch_size
         running_loss = loss_sum / labeled_eye_count if labeled_eye_count else float("nan")
@@ -219,20 +221,21 @@ def evaluate_paired_eyes(
 
     if not targets:
         raise RuntimeError("evaluation loader produced no labeled patients")
-    target_array = np.concatenate(targets).astype(np.int64)
+    target_array = np.concatenate(targets).astype(np.float32 if regression else np.int64)
     left_array = np.concatenate(left_probabilities)
     right_array = np.concatenate(right_probabilities)
     mean_array = (left_array + right_array) / 2.0
-    valid_array = target_array >= 0
+    valid_array = np.isfinite(target_array) if regression else target_array >= 0
     if valid_array.any():
         metrics = (
+            regression_metrics(target_array[valid_array], mean_array[valid_array]) if regression else
             multiclass_metrics(target_array[valid_array], mean_array[valid_array])
             if three_class
             else binary_metrics(target_array[valid_array], mean_array[valid_array], threshold)
         )
         metrics["loss"] = loss_sum / labeled_eye_count
     else:
-        metrics = {**multiclass_metrics(np.empty(0, dtype=np.int64), np.empty((0, 3))), "loss": float("nan")} if three_class else {
+        metrics = {**regression_metrics(np.empty(0), np.empty(0)), "loss": float("nan")} if regression else {**multiclass_metrics(np.empty(0, dtype=np.int64), np.empty((0, 3))), "loss": float("nan")} if three_class else {
             "auroc": float("nan"),
             "auprc": float("nan"),
             "sensitivity": float("nan"),
@@ -247,6 +250,11 @@ def evaluate_paired_eyes(
         "right_probability": right_array,
         "probability": mean_array,
     }
+    if regression:
+        for name in ("left", "right", ""):
+            old = f"{name}_probability" if name else "probability"
+            new = f"{name}_prediction" if name else "prediction"
+            predictions[new] = predictions.pop(old)
     return metrics, predictions
 
 
@@ -285,7 +293,7 @@ def infer_paired_logits(
             raise RuntimeError("source-row count does not match inference batch size")
         source_rows.append(batch_rows)
         if return_labels:
-            labels.append(batch_labels.detach().to(device="cpu", dtype=torch.int64))
+            labels.append(batch_labels.detach().to(device="cpu"))
         logits.append(
             torch.stack((left_logits.float(), right_logits.float()), dim=1).cpu()
         )

@@ -130,7 +130,7 @@ class FundusWebDataset(IterableDataset):
             age = self._parse_age(metadata)
             sex = self._parse_sex(metadata)
             target = self.parse_target(labels, metadata)
-            if self.skip_missing_target and target < 0:
+            if self.skip_missing_target and not self.valid_target(target):
                 continue
             for image in (left, right):
                 if self.transform is not None:
@@ -165,7 +165,10 @@ class FundusWebDataset(IterableDataset):
             )
         return int(labels[self.result_index])
 
-    def parse_target(self, labels: np.ndarray, metadata: dict[str, Any]) -> int:
+    def parse_target(self, labels: np.ndarray, metadata: dict[str, Any]) -> int | float:
         if self.label_source is not None:
             return self.label_source.lookup(metadata)
         return self._parse_result(labels)
+
+    def valid_target(self, target: int | float) -> bool:
+        return self.label_source.is_valid(target) if self.label_source is not None else target >= 0

@@ -353,14 +353,16 @@ class DaliFundusLoader:
             right = batch["right"]
             metadata = _parse_metadata_tensor(batch["metadata"])
             labels = (
-                torch.tensor([self.label_source.lookup(row) for row in metadata], dtype=torch.int64)
+                torch.tensor([self.label_source.lookup(row) for row in metadata], dtype=torch.float32 if self.label_source.regression else torch.int64)
                 if self.label_source is not None
                 else batch["labels"][:, self.target_index].to(dtype=torch.int64)
             )
             valid_indices = [
                 index
                 for index, value in enumerate(labels.tolist())
-                if not self.skip_missing_target or value >= 0
+                if not self.skip_missing_target or (
+                    self.label_source.is_valid(value) if self.label_source is not None else value >= 0
+                )
             ]
             if not valid_indices:
                 continue

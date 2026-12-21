@@ -22,7 +22,8 @@ def count_target_values(
     if label_source is None and target not in columns:
         raise ValueError(f"unknown target {target!r}; available targets: {columns}")
     index = columns.index(target) if target in columns else None
-    counts = {-1: 0, **{label: 0 for label in range(3 if label_source is not None else 2)}}
+    regression = label_source is not None and label_source.regression
+    counts = {-1: 0, **{label: 0 for label in range(1 if regression else (3 if label_source is not None else 2))}}
     shards = [item for item in manifest["shards"] if item["split"] == split]
     if not shards:
         raise ValueError(f"manifest has no shards for split {split!r}")
@@ -39,6 +40,8 @@ def count_target_values(
                 with stream:
                     if label_source is not None:
                         value = label_source.lookup(json.load(stream))
+                        if regression:
+                            value = 0 if label_source.is_valid(value) else -1
                     else:
                         labels = np.load(io.BytesIO(stream.read()), allow_pickle=False)
                         value = int(labels[index])

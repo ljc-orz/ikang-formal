@@ -15,7 +15,7 @@ VALUE_COLUMNS = ["itemresult", "normallowvalue", "normalhighvalue"]
 
 def classification_mode(config: Mapping[str, Any]) -> str:
     mode = str(config["data"].get("classification_mode", "binary"))
-    if mode not in ("binary", "three-class"):
+    if mode not in ("binary", "three-class", "regression"):
         raise ValueError(f"unknown classification mode: {mode!r}")
     return mode
 
@@ -37,17 +37,49 @@ def make_three_class_labels(frame: pd.DataFrame) -> tuple[np.ndarray, np.ndarray
 class ThreeClassLabelSource:
     """Load once per indicator and look up labels by (uid, id) in either backend."""
 
+    regression = False
+    missing_value = -1
+
     def __init__(self, directory: str | Path, target: str) -> None:
         self.path = (Path(directory).expanduser() / f"{target}.parquet").resolve(strict=True)
         frame = pd.read_parquet(self.path, columns=["uid", "id", *VALUE_COLUMNS])
         keys = frame[["uid", "id"]].astype("string")
         if keys.isna().any().any() or keys.duplicated().any():
             raise ValueError(f"{self.path}: (uid,id) must be non-null and unique")
-        labels, _ = make_three_class_labels(frame)
+        labels = self.make_targets(frame)
         self.labels = dict(zip(keys.itertuples(index=False, name=None), labels.tolist()))
 
-    def lookup(self, metadata: Mapping[str, Any]) -> int:
-        return self.labels.get((str(metadata.get("uid")), str(metadata.get("id"))), -1)
+    def make_targets(self, frame: pd.DataFrame) -> np.ndarray:
+        return make_three_class_labels(frame)[0]
+
+    def is_valid(self, value: float) -> bool:
+        return value >= 0
+
+    def lookup(self, metadata: Mapping[str, Any]) -> int | float:
+        return self.labels.get((str(metadata.get("uid")), str(metadata.get("id"))), self.missing_value)
+
+
+def make_regression_targets(frame: pd.DataFrame) -> np.ndarray:
+    result, low, high = frame[VALUE_COLUMNS].to_numpy(dtype=np.float64, na_value=np.nan).T
+    valid = np.isfinite(result) & (result >= 0) & np.isfinite(low) & np.isfinite(high) & (low < high)
+    targets = np.full(len(frame), np.nan, dtype=np.float32)
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        targets[valid] = (result[valid] - low[valid]) / (high[valid] - low[valid])
+    targets[~np.isfinite(targets)] = np.nan
+    return targets
+
+
+class RegressionLabelSource(ThreeClassLabelSource):
+    """Validity is decided from raw values; normalized negative targets are valid."""
+
+    regression = True
+    missing_value = float("nan")
+
+    def make_targets(self, frame: pd.DataFrame) -> np.ndarray:
+        return make_regression_targets(frame)
+
+    def is_valid(self, value: float) -> bool:
+        return bool(np.isfinite(value))
 
 
 def build_label_source(config: Mapping[str, Any], target: str) -> ThreeClassLabelSource | None:
@@ -55,5 +87,6 @@ def build_label_source(config: Mapping[str, Any], target: str) -> ThreeClassLabe
         return None
     directory = config["data"].get("extra_parquet_dir")
     if not directory:
-        raise ValueError("three-class mode requires --extra-parquet-dir or data.extra_parquet_dir")
-    return ThreeClassLabelSource(directory, target)
+        raise ValueError("extra-label modes require --extra-parquet-dir or data.extra_parquet_dir")
+    source_type = RegressionLabelSource if classification_mode(config) == "regression" else ThreeClassLabelSource
+    return source_type(directory, target)

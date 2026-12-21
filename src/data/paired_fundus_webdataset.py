@@ -40,7 +40,7 @@ class PairedFundusWebDataset(FundusWebDataset):
             age = self._parse_age(metadata)
             sex = self._parse_sex(metadata)
             target = self.parse_target(labels, metadata)
-            if self.skip_missing_target and target < 0:
+            if self.skip_missing_target and not self.valid_target(target):
                 continue
             if self.transform is not None:
                 left = self.transform(left)
