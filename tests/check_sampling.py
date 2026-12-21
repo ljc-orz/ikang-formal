@@ -29,10 +29,11 @@ from train import (
 
 
 def expected_eye_counts(counts: dict[int, int], sampling: str) -> dict[int, int]:
+    classes = sorted(label for label in counts if label >= 0)
     if sampling == "balanced":
-        eyes_per_class = 2 * math.ceil((counts[0] + counts[1]) / 2)
-        return {0: eyes_per_class, 1: eyes_per_class}
-    return {0: 2 * counts[0], 1: 2 * counts[1]}
+        eyes_per_class = 2 * math.ceil(sum(counts[label] for label in classes) / len(classes))
+        return {label: eyes_per_class for label in classes}
+    return {label: 2 * counts[label] for label in classes}
 
 
 def inspect_epoch(
@@ -44,56 +45,55 @@ def inspect_epoch(
     expected: dict[int, int],
 ) -> dict[str, Any]:
     started = time.perf_counter()
-    totals = Counter({0: 0, 1: 0})
-    distributions: Counter[tuple[int, int]] = Counter()
+    classes = sorted(expected)
+    totals = Counter(dict.fromkeys(classes, 0))
+    distributions: Counter[tuple[int, ...]] = Counter()
 
     for batch_index, batch in enumerate(loader, start=1):
         labels = batch[-1].detach().to(device="cpu", dtype=torch.int64)
-        invalid = labels[(labels != 0) & (labels != 1)]
+        invalid = labels[~torch.isin(labels, torch.tensor(classes))]
         if invalid.numel():
             raise AssertionError(
                 f"{target} epoch {epoch} batch {batch_index} contains "
-                f"non-binary labels: {invalid.unique().tolist()}"
+                f"invalid labels: {invalid.unique().tolist()}"
             )
-        batch_counts = torch.bincount(labels, minlength=2)
-        count_0, count_1 = (int(value) for value in batch_counts.tolist())
-        totals[0] += count_0
-        totals[1] += count_1
-        distributions[(count_0, count_1)] += 1
-        if sampling == "balanced" and count_0 != count_1:
+        batch_counts = tuple(int(value) for value in torch.bincount(labels, minlength=len(classes)).tolist())
+        totals.update(dict(zip(classes, batch_counts)))
+        distributions[batch_counts] += 1
+        if sampling == "balanced" and max(batch_counts) - min(batch_counts) > 1:
             raise AssertionError(
                 f"{target} epoch {epoch} batch {batch_index} is not balanced: "
-                f"count_0={count_0}, count_1={count_1}"
+                f"counts={batch_counts}"
             )
 
-    actual = {0: totals[0], 1: totals[1]}
+    actual = dict(totals)
     if actual != expected:
         raise AssertionError(
             f"{target} epoch {epoch} has unexpected label totals: "
             f"actual={actual}, expected={expected}"
         )
 
-    total = totals[0] + totals[1]
+    total = sum(totals.values())
     row = {
         "target": target,
         "epoch": epoch,
         "sampling": sampling,
-        "count_0": totals[0],
-        "count_1": totals[1],
-        "ratio_0_1": totals[0] / totals[1],
-        "positive_fraction": totals[1] / total,
+        **{f"count_{label}": totals[label] for label in classes},
+        "ratio_0_1": totals[0] / totals[1] if totals[1] else float("nan"),
+        "positive_fraction": (total - totals[0]) / total,
         "total_eye_samples": total,
         "batch_count": sum(distributions.values()),
         "batch_distributions": [
-            {"count_0": values[0], "count_1": values[1], "batches": frequency}
+            {**{f"count_{label}": values[label] for label in classes}, "batches": frequency}
             for values, frequency in sorted(distributions.items())
         ],
         "elapsed_seconds": time.perf_counter() - started,
         "passed": True,
     }
+    count_description = " ".join(f"count_{label}={totals[label]}" for label in classes)
     print(
         f"[{target}] epoch={epoch} sampling={sampling} "
-        f"count_0={totals[0]} count_1={totals[1]} "
+        f"{count_description} "
         f"ratio_0_1={row['ratio_0_1']:.6f} "
         f"positive_fraction={row['positive_fraction']:.2%} "
         f"batches={row['batch_count']} "

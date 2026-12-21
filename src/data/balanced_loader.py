@@ -1,4 +1,4 @@
-"""Backend-independent fixed-length balancing for binary training labels."""
+"""Backend-independent fixed-length balancing for two or three classes."""
 
 from __future__ import annotations
 
@@ -13,14 +13,13 @@ import torch
 TrainingBatch = tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]
 
 
-class BalancedBinaryLoader:
-    """Resample patient classes and emit fixed-length 1:1 binary batches.
+class BalancedClassLoader:
+    """Resample patient classes and emit batches with nearly equal class counts.
 
     The wrapped torchvision or DALI loader must yield adjacent left/right eyes.
     The majority class is sampled without replacement and the minority class
-    with replacement. Each class contributes half the natural epoch size, so
-    an even-sized source keeps exactly the same number of samples. Sampling is
-    redrawn for every epoch.
+    with replacement. All classes have the same epoch quota, rounding the total
+    patient count up to a multiple of num_classes. Sampling is redrawn each epoch.
     """
 
     def __init__(
@@ -30,23 +29,28 @@ class BalancedBinaryLoader:
         batch_size: int,
         class_counts: dict[int, int],
         seed: int,
+        num_classes: int = 2,
     ) -> None:
+        if num_classes not in (2, 3):
+            raise ValueError("num_classes must be 2 or 3")
         if batch_size <= 0 or batch_size % 2:
             raise ValueError("balanced training requires an even batch size")
-        if class_counts.get(0, 0) <= 0 or class_counts.get(1, 0) <= 0:
+        self.classes = tuple(range(num_classes))
+        if any(class_counts.get(label, 0) <= 0 for label in self.classes):
             raise ValueError(
-                "balanced training requires both label 0 and label 1 in the training set"
+                f"balanced training requires every label {self.classes} in the training set"
             )
         self.loader = loader
         self.batch_size = batch_size
-        self.class_counts = {0: int(class_counts[0]), 1: int(class_counts[1])}
-        self.patients_per_class = math.ceil(sum(self.class_counts.values()) / 2)
+        self.class_counts = {label: int(class_counts[label]) for label in self.classes}
+        self.patients_per_class = math.ceil(sum(self.class_counts.values()) / num_classes)
+        self.eye_count = 2 * num_classes * self.patients_per_class
         self.seed = seed
         self.epoch = 0
 
     def __len__(self) -> int:
-        # Two eyes for every selected patient and two equally sized classes.
-        return math.ceil(4 * self.patients_per_class / self.batch_size)
+        # Two eyes for every selected patient.
+        return math.ceil(self.eye_count / self.batch_size)
 
     @staticmethod
     def _sample_at(batch: TrainingBatch, index: int) -> tuple[torch.Tensor, ...]:
@@ -75,10 +79,25 @@ class BalancedBinaryLoader:
             )
             for label, count in self.class_counts.items()
         }
-        observed = {0: 0, 1: 0}
-        selected = {0: 0, 1: 0}
-        buffers: dict[int, list[tuple[torch.Tensor, ...]]] = {0: [], 1: []}
-        samples_per_class = self.batch_size // 2
+        observed = dict.fromkeys(self.classes, 0)
+        selected = dict.fromkeys(self.classes, 0)
+        buffers: dict[int, list[tuple[torch.Tensor, ...]]] = {label: [] for label in self.classes}
+        emitted = 0
+
+        def ready_batches():
+            nonlocal emitted
+            while emitted < self.eye_count:
+                size = min(self.batch_size, self.eye_count - emitted)
+                # Rotate the remainder when batch_size is not divisible by 3.
+                quotas = Counter(self.classes[index % len(self.classes)] for index in range(emitted, emitted + size))
+                if any(len(buffers[label]) < quotas[label] for label in self.classes):
+                    break
+                samples = []
+                for label in self.classes:
+                    samples.extend(buffers[label][:quotas[label]])
+                    del buffers[label][:quotas[label]]
+                emitted += size
+                yield self._collate(samples, rng)
 
         for batch in self.loader:
             if len(batch) != 4:
@@ -91,10 +110,10 @@ class BalancedBinaryLoader:
             label_values = labels.detach().cpu().tolist()
             for index in range(0, len(label_values), 2):
                 label = int(label_values[index])
-                if label not in (0, 1) or int(label_values[index + 1]) != label:
+                if label not in self.classes or int(label_values[index + 1]) != label:
                     raise ValueError(
                         "balanced training expects each adjacent eye pair to share "
-                        "a binary label"
+                        "a valid class label"
                     )
                 position = observed[label]
                 if position >= self.class_counts[label]:
@@ -122,16 +141,7 @@ class BalancedBinaryLoader:
                 for _ in range(multiplicity):
                     buffers[label].extend(pair)
 
-                while all(
-                    len(buffers[value]) >= samples_per_class for value in (0, 1)
-                ):
-                    samples = (
-                        buffers[0][:samples_per_class]
-                        + buffers[1][:samples_per_class]
-                    )
-                    del buffers[0][:samples_per_class]
-                    del buffers[1][:samples_per_class]
-                    yield self._collate(samples, rng)
+                yield from ready_batches()
 
         if observed != self.class_counts:
             raise RuntimeError(
@@ -139,7 +149,10 @@ class BalancedBinaryLoader:
             )
         if any(value != self.patients_per_class for value in selected.values()):
             raise RuntimeError("balanced sampler did not reach its class quotas")
-        if len(buffers[0]) != len(buffers[1]):
-            raise RuntimeError("balanced sampler finished with unequal class buffers")
-        if buffers[0]:
-            yield self._collate(buffers[0] + buffers[1], rng)
+        yield from ready_batches()
+        if emitted != self.eye_count or any(buffers.values()):
+            raise RuntimeError("balanced sampler did not emit all class quotas")
+
+
+# Existing binary callers keep their default two-class behavior.
+BalancedBinaryLoader = BalancedClassLoader

@@ -10,6 +10,7 @@ from sklearn.metrics import (
     confusion_matrix,
     roc_auc_score,
     roc_curve,
+    precision_recall_fscore_support,
 )
 
 
@@ -58,4 +59,44 @@ def binary_metrics(
         "specificity": float(specificity),
         "threshold": threshold,
     }
+
+
+def multiclass_metrics(targets: np.ndarray, probabilities: np.ndarray) -> dict[str, float]:
+    """Three-class metrics; undefined per-class and full macro AUCs remain NaN."""
+    targets = np.asarray(targets, dtype=np.int64)
+    probabilities = np.asarray(probabilities, dtype=np.float64)
+    if probabilities.shape != (len(targets), 3):
+        raise ValueError("three-class probabilities must have shape [patients, 3]")
+    if not np.isin(targets, (0, 1, 2)).all():
+        raise ValueError("three-class metric targets must be 0, 1 or 2")
+    predicted = probabilities.argmax(axis=1)
+    precision, recall, f1, support = precision_recall_fscore_support(
+        targets, predicted, labels=[0, 1, 2], zero_division=0
+    )
+    matrix = confusion_matrix(targets, predicted, labels=[0, 1, 2])
+    metrics = {
+        "accuracy": float((predicted == targets).mean()) if len(targets) else math.nan,
+        "macro_f1": float(f1.mean()) if len(targets) else math.nan,
+    }
+    aucs, aps = [], []
+    for label in range(3):
+        binary = targets == label
+        both = binary.any() and (~binary).any()
+        auc = float(roc_auc_score(binary, probabilities[:, label])) if both else math.nan
+        ap = float(average_precision_score(binary, probabilities[:, label])) if both else math.nan
+        aucs.append(auc)
+        aps.append(ap)
+        metrics.update({
+            f"class_{label}_auroc": auc,
+            f"class_{label}_auprc": ap,
+            f"class_{label}_precision": float(precision[label]),
+            f"class_{label}_recall": float(recall[label]),
+            f"class_{label}_f1": float(f1[label]),
+            f"class_{label}_support": float(support[label]),
+        })
+        for prediction in range(3):
+            metrics[f"cm_{label}_{prediction}"] = float(matrix[label, prediction])
+    metrics["macro_auroc"] = float(np.mean(aucs))
+    metrics["macro_auprc"] = float(np.mean(aps))
+    return metrics
 

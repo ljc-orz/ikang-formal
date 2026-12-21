@@ -20,7 +20,7 @@ from rich.progress import (
 )
 from torch import nn
 
-from .metrics import binary_metrics
+from .metrics import binary_metrics, multiclass_metrics
 
 
 def _autocast(device: torch.device, amp_dtype: torch.dtype | None):
@@ -105,6 +105,7 @@ def train_one_epoch(
     loss_sum = 0.0
     sample_count = 0
     pending = 0
+    three_class = isinstance(criterion, nn.CrossEntropyLoss)
 
     progress_batches = _progress_batches(loader, progress_desc, max_batches, total_batches)
     for progress, task_id, (images, ages, sexes, labels) in progress_batches:
@@ -113,7 +114,7 @@ def train_one_epoch(
         sexes = sexes.to(device, non_blocking=True)
         if no_usex:
             sexes = torch.zeros_like(sexes)
-        labels = labels.float().to(device, non_blocking=True)
+        labels = labels.to(device, dtype=torch.long if three_class else torch.float32, non_blocking=True)
         with _autocast(device, amp_dtype):
             logits = model(images, ages, sexes)
             loss = criterion(logits, labels)
@@ -127,7 +128,8 @@ def train_one_epoch(
         loss_sum += float(loss.detach()) * batch_size
         sample_count += batch_size
         targets.append(labels.detach().cpu().numpy())
-        probabilities.append(logits.detach().float().sigmoid().cpu().numpy())
+        scores = logits.detach().float()
+        probabilities.append((scores.softmax(dim=1) if three_class else scores.sigmoid()).cpu().numpy())
         progress.update(
             task_id,
             advance=1,
@@ -147,7 +149,8 @@ def train_one_epoch(
         )
     if sample_count == 0:
         raise RuntimeError("training loader produced no labeled samples")
-    metrics = binary_metrics(np.concatenate(targets), np.concatenate(probabilities))
+    metric_function = multiclass_metrics if three_class else binary_metrics
+    metrics = metric_function(np.concatenate(targets), np.concatenate(probabilities))
     return {"loss": loss_sum / sample_count, **metrics}
 
 
@@ -166,6 +169,7 @@ def evaluate_paired_eyes(
 ) -> tuple[dict[str, float], dict[str, Any]]:
     """Predict each eye independently and calculate metrics from their mean."""
     model.eval()
+    three_class = isinstance(criterion, nn.CrossEntropyLoss)
     targets: list[np.ndarray] = []
     left_probabilities: list[np.ndarray] = []
     right_probabilities: list[np.ndarray] = []
@@ -182,7 +186,7 @@ def evaluate_paired_eyes(
         sexes = sexes.to(device, non_blocking=True)
         if no_usex:
             sexes = torch.zeros_like(sexes)
-        labels = labels.float().to(device, non_blocking=True)
+        labels = labels.to(device, dtype=torch.long if three_class else torch.float32, non_blocking=True)
         valid = labels >= 0
         with _autocast(device, amp_dtype):
             left_logits = model(left, ages, sexes)
@@ -200,8 +204,10 @@ def evaluate_paired_eyes(
             loss_sum += float(loss) * valid_count * 2
             labeled_eye_count += valid_count * 2
         targets.append(labels.cpu().numpy())
-        left_probabilities.append(left_logits.float().sigmoid().cpu().numpy())
-        right_probabilities.append(right_logits.float().sigmoid().cpu().numpy())
+        left_scores = left_logits.float()
+        right_scores = right_logits.float()
+        left_probabilities.append((left_scores.softmax(dim=1) if three_class else left_scores.sigmoid()).cpu().numpy())
+        right_probabilities.append((right_scores.softmax(dim=1) if three_class else right_scores.sigmoid()).cpu().numpy())
         patient_ids.extend(str(item) for item in ids)
         patient_count += batch_size
         running_loss = loss_sum / labeled_eye_count if labeled_eye_count else float("nan")
@@ -219,10 +225,14 @@ def evaluate_paired_eyes(
     mean_array = (left_array + right_array) / 2.0
     valid_array = target_array >= 0
     if valid_array.any():
-        metrics = binary_metrics(target_array[valid_array], mean_array[valid_array], threshold)
+        metrics = (
+            multiclass_metrics(target_array[valid_array], mean_array[valid_array])
+            if three_class
+            else binary_metrics(target_array[valid_array], mean_array[valid_array], threshold)
+        )
         metrics["loss"] = loss_sum / labeled_eye_count
     else:
-        metrics = {
+        metrics = {**multiclass_metrics(np.empty(0, dtype=np.int64), np.empty((0, 3))), "loss": float("nan")} if three_class else {
             "auroc": float("nan"),
             "auprc": float("nan"),
             "sensitivity": float("nan"),
@@ -250,15 +260,17 @@ def infer_paired_logits(
     max_batches: int | None = None,
     progress_desc: str | None = None,
     no_usex: bool = False,
-) -> tuple[torch.Tensor, torch.Tensor]:
+    return_labels: bool = False,
+) -> tuple[torch.Tensor, torch.Tensor] | tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Return parquet source rows and raw left/right logits."""
     model.eval()
     source_rows: list[torch.Tensor] = []
     logits: list[torch.Tensor] = []
+    labels: list[torch.Tensor] = []
     patient_count = 0
     progress_batches = _progress_batches(loader, progress_desc, max_batches, None)
     for progress, task_id, batch in progress_batches:
-        left, right, ages, sexes, _, identities = batch
+        left, right, ages, sexes, batch_labels, identities = batch
         left = left.to(device, non_blocking=True)
         right = right.to(device, non_blocking=True)
         ages = ages.to(device, non_blocking=True)
@@ -269,9 +281,11 @@ def infer_paired_logits(
             left_logits = model(left, ages, sexes)
             right_logits = model(right, ages, sexes)
         batch_rows = torch.as_tensor(identities, dtype=torch.int64).reshape(-1)
-        if batch_rows.numel() != left_logits.numel():
+        if batch_rows.numel() != left_logits.shape[0]:
             raise RuntimeError("source-row count does not match inference batch size")
         source_rows.append(batch_rows)
+        if return_labels:
+            labels.append(batch_labels.detach().to(device="cpu", dtype=torch.int64))
         logits.append(
             torch.stack((left_logits.float(), right_logits.float()), dim=1).cpu()
         )
@@ -280,4 +294,5 @@ def infer_paired_logits(
 
     if not logits:
         raise RuntimeError("inference loader produced no patients")
-    return torch.cat(source_rows), torch.cat(logits)
+    result = (torch.cat(source_rows), torch.cat(logits))
+    return (*result, torch.cat(labels)) if return_labels else result

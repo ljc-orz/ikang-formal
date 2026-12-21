@@ -39,7 +39,7 @@ class PairedFundusWebDataset(FundusWebDataset):
         for left, right, labels, metadata in self._patients():
             age = self._parse_age(metadata)
             sex = self._parse_sex(metadata)
-            target = self._parse_result(labels)
+            target = self.parse_target(labels, metadata)
             if self.skip_missing_target and target < 0:
                 continue
             if self.transform is not None:

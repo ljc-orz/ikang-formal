@@ -1,4 +1,4 @@
-"""Image-backbone and demographic metadata binary classifier."""
+"""Image-backbone and demographic metadata classifier."""
 
 from __future__ import annotations
 
@@ -37,8 +37,12 @@ class FundusClassifier(nn.Module):
         lora_rank: int = 8,
         lora_alpha: float = 16.0,
         lora_dropout: float = 0.0,
+        num_classes: int = 2,
     ) -> None:
         super().__init__()
+        if num_classes not in (2, 3):
+            raise ValueError("num_classes must be 2 or 3")
+        self.num_classes = num_classes
         selected_weights = (
             retfound_pretrained_weights
             if backbone_type == "retfound_dinov2"
@@ -71,7 +75,7 @@ class FundusClassifier(nn.Module):
         self.classifier = nn.Sequential(
             nn.LayerNorm(image_dim + metadata_hidden_dim),
             nn.Dropout(classifier_dropout),
-            nn.Linear(image_dim + metadata_hidden_dim, 1),
+            nn.Linear(image_dim + metadata_hidden_dim, 1 if num_classes == 2 else 3),
         )
         for module in (self.meta_encoder, self.classifier):
             for parameter in module.parameters():

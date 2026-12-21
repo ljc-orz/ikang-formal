@@ -17,6 +17,7 @@ from src.data import (
     build_train_transform,
 )
 from src.model import FundusClassifier
+from src.labels import CLASS_NAMES, ThreeClassLabelSource, build_label_source, classification_mode
 from src.training import infer_paired_logits
 from train import resolve_amp_dtype, resolve_device, set_seed
 
@@ -24,6 +25,7 @@ from train import resolve_amp_dtype, resolve_device, set_seed
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--extra-parquet-dir", type=Path, help="Override three-class label-source directory recorded in checkpoint")
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument(
         "--split",
@@ -77,6 +79,7 @@ def build_model(checkpoint: dict[str, Any], device: torch.device) -> FundusClass
         lora_rank=model_config.get("lora_rank", 8),
         lora_alpha=model_config.get("lora_alpha", 16.0),
         lora_dropout=model_config.get("lora_dropout", 0.0),
+        num_classes=3 if classification_mode(config) == "three-class" else 2,
     )
     model.load_state_dict(checkpoint["model_state"], strict=True)
     model.to(device)
@@ -96,6 +99,7 @@ def build_loader(
     batch_size: int,
     num_workers: int,
     device: torch.device,
+    label_source: ThreeClassLabelSource | None = None,
 ) -> Any:
     data = config["data"]
     if backend == "torchvision":
@@ -109,6 +113,7 @@ def build_loader(
             identity="source_row",
             transform=transform_builder(data["image_size"], data["mean"], data["std"]),
             skip_missing_target=False,
+            label_source=label_source,
         )
         return DataLoader(
             dataset,
@@ -136,6 +141,7 @@ def build_loader(
             std=data["std"],
             seed=seed,
             skip_missing_target=False,
+            label_source=label_source,
             identity="source_row",
             augment=transform_mode == "train",
             dont_use_mmap=bool(data.get("dali_dont_use_mmap", False)),
@@ -187,6 +193,10 @@ def main() -> int:
     config = checkpoint["config"]
     target = str(checkpoint["target"])
     data = config["data"]
+    three_class = classification_mode(config) == "three-class"
+    if args.extra_parquet_dir is not None:
+        data["extra_parquet_dir"] = str(args.extra_parquet_dir)
+    label_source = build_label_source(config, target)
     backend = args.data_backend or str(data.get("backend", "torchvision"))
     batch_size = int(
         config["training"]["batch_size"]
@@ -220,8 +230,9 @@ def main() -> int:
             batch_size=batch_size,
             num_workers=num_workers,
             device=device,
+            label_source=label_source,
         )
-        source_rows, logits = infer_paired_logits(
+        result = infer_paired_logits(
             model,
             loader,
             device,
@@ -229,7 +240,9 @@ def main() -> int:
             max_batches=args.max_batches,
             progress_desc=f"{target} {args.split} seed={seed}",
             no_usex=args.no_usex,
+            return_labels=three_class,
         )
+        source_rows, logits = result[:2]
         validate_source_rows(
             source_rows,
             manifest=manifest,
@@ -240,10 +253,20 @@ def main() -> int:
             reference_rows = source_rows
         elif not torch.equal(reference_rows, source_rows):
             raise RuntimeError("patient order changed between inference seeds")
-        if logits.shape != (source_rows.numel(), 2):
+        expected_shape = (source_rows.numel(), 2, 3) if three_class else (source_rows.numel(), 2)
+        if logits.shape != expected_shape:
             raise RuntimeError(f"unexpected logits shape: {tuple(logits.shape)}")
 
         output = args.output_dir / f"{target}.{args.split}.seed-{seed}.pt"
+        classification_metadata = (
+            {
+                "classification_mode": "three-class",
+                "class_names": CLASS_NAMES,
+                "labels": result[2].to(dtype=torch.int8),
+                "label_source_parquet": str(label_source.path),
+            }
+            if three_class else {}
+        )
         atomic_save(
             {
                 "source_row": source_rows,
@@ -255,6 +278,7 @@ def main() -> int:
                 "transform": args.transform,
                 "checkpoint": str(checkpoint_path),
                 "source_parquet": manifest["source"].get("parquet"),
+                **classification_metadata,
             },
             output,
         )

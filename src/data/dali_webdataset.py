@@ -11,6 +11,8 @@ from typing import Any, Iterator, Literal
 import numpy as np
 import torch
 
+from src.labels import ThreeClassLabelSource
+
 
 COMPONENTS = ("left.jpg", "right.jpg", "labels.npy", "meta.json")
 SEX_TO_INDEX = {"MAN": 0, "WOMAN": 1}
@@ -297,6 +299,7 @@ class DaliFundusLoader:
         augment: bool | None = None,
         dont_use_mmap: bool = False,
         prefetch_queue_depth: int = 2,
+        label_source: ThreeClassLabelSource | None = None,
     ) -> None:
         if mode not in ("eyes", "pairs"):
             raise ValueError(f"unknown DALI loader mode: {mode!r}")
@@ -307,11 +310,12 @@ class DaliFundusLoader:
         if mode == "eyes" and batch_size % 2:
             raise ValueError("DALI training requires an even --batch-size")
         self.spec = read_dali_dataset_spec(dataset_root, split)
-        if target not in self.spec.label_names:
+        if label_source is None and target not in self.spec.label_names:
             raise ValueError(
                 f"unknown target {target!r}; available targets: {self.spec.label_names}"
             )
-        self.target_index = self.spec.label_names.index(target)
+        self.target_index = self.spec.label_names.index(target) if target in self.spec.label_names else None
+        self.label_source = label_source
         self.mode = mode
         self.identity = identity
         self.skip_missing_target = skip_missing_target
@@ -347,8 +351,12 @@ class DaliFundusLoader:
             batch = pipeline_outputs[0]
             left = batch["left"]
             right = batch["right"]
-            labels = batch["labels"][:, self.target_index].to(dtype=torch.int64)
             metadata = _parse_metadata_tensor(batch["metadata"])
+            labels = (
+                torch.tensor([self.label_source.lookup(row) for row in metadata], dtype=torch.int64)
+                if self.label_source is not None
+                else batch["labels"][:, self.target_index].to(dtype=torch.int64)
+            )
             valid_indices = [
                 index
                 for index, value in enumerate(labels.tolist())

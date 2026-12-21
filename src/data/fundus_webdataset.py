@@ -20,6 +20,8 @@ import torch
 import webdataset as wds
 from torch.utils.data import IterableDataset
 
+from src.labels import ThreeClassLabelSource
+
 
 SEX_TO_INDEX = {"MAN": 0, "WOMAN": 1}
 EXPECTED_FORMAT = "paired-fundus-webdataset-v1"
@@ -56,6 +58,7 @@ class FundusWebDataset(IterableDataset):
         shuffle_buffer: int = 1_000,
         seed: int = 2026,
         skip_missing_target: bool = False,
+        label_source: ThreeClassLabelSource | None = None,
     ) -> None:
         super().__init__()
         self.webdataset_dir = Path(webdataset_dir).resolve(strict=True)
@@ -66,6 +69,7 @@ class FundusWebDataset(IterableDataset):
         self.shuffle_buffer = shuffle_buffer
         self.seed = seed
         self.skip_missing_target = skip_missing_target
+        self.label_source = label_source
 
         if shuffle_buffer <= 0:
             raise ValueError("shuffle_buffer must be positive")
@@ -83,11 +87,11 @@ class FundusWebDataset(IterableDataset):
 
         label_spec = manifest.get("components", {}).get("labels.npy", {})
         self.result_names = tuple(label_spec.get("columns", ()))
-        if result not in self.result_names:
+        if label_source is None and result not in self.result_names:
             raise ValueError(
                 f"unknown result {result!r}; available results: {list(self.result_names)}"
             )
-        self.result_index = self.result_names.index(result)
+        self.result_index = self.result_names.index(result) if result in self.result_names else None
         self.patient_count = int(splits[split])
 
         shard_records = [
@@ -125,7 +129,7 @@ class FundusWebDataset(IterableDataset):
         for left, right, labels, metadata in self._patients():
             age = self._parse_age(metadata)
             sex = self._parse_sex(metadata)
-            target = self._parse_result(labels)
+            target = self.parse_target(labels, metadata)
             if self.skip_missing_target and target < 0:
                 continue
             for image in (left, right):
@@ -160,3 +164,8 @@ class FundusWebDataset(IterableDataset):
                 f"expected ({len(self.result_names)},)"
             )
         return int(labels[self.result_index])
+
+    def parse_target(self, labels: np.ndarray, metadata: dict[str, Any]) -> int:
+        if self.label_source is not None:
+            return self.label_source.lookup(metadata)
+        return self._parse_result(labels)

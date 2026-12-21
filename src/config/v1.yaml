@@ -1,6 +1,8 @@
 seed: 2026
 
 data:
+  classification_mode: binary
+  extra_parquet_dir: null
   backend: torchvision
   train_sampling: natural
   train_split: train

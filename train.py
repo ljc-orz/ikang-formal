@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train one independent V1 binary classifier per selected indicator."""
+"""Train one independent binary or three-class classifier per indicator."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from torch.utils.data import DataLoader
 
 from src.config import apply_config_overrides, load_config
 from src.data import (
-    BalancedBinaryLoader,
+    BalancedClassLoader,
     FundusWebDataset,
     PairedFundusWebDataset,
     build_eval_transform,
@@ -28,6 +28,7 @@ from src.data import (
     count_target_values,
 )
 from src.model import FundusClassifier, available_backbones
+from src.labels import CLASS_NAMES, ThreeClassLabelSource, build_label_source, classification_mode
 from src.training import evaluate_paired_eyes, train_one_epoch
 from src.training.optim import build_optimizer, build_scheduler
 from src.utils import json_safe
@@ -39,6 +40,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--targets", nargs="+", required=True, help="result_* names")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--classification-mode", choices=("binary", "three-class"))
+    parser.add_argument("--extra-parquet-dir", type=Path, help="Directory containing result_{indicator}.parquet")
     parser.add_argument("--device", default="auto", help="auto, cpu, cuda, or cuda:N")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--batch-size", type=int)
@@ -132,11 +135,14 @@ def build_training_loader(
     config: dict[str, Any],
     data_dir: Path,
     device: torch.device,
+    label_source: ThreeClassLabelSource | None = None,
 ) -> tuple[Any, dict[int, int], str, str]:
     """Build the exact training input pipeline used by the training loop."""
     data = config["data"]
     training = config["training"]
-    counts = count_target_values(data_dir, data["train_split"], target)
+    if label_source is None:
+        label_source = build_label_source(config, target)
+    counts = count_target_values(data_dir, data["train_split"], target, label_source)
     data_backend = str(data.get("backend", "torchvision"))
 
     if data_backend == "torchvision":
@@ -151,6 +157,7 @@ def build_training_loader(
             shuffle_buffer=data["shuffle_buffer"],
             seed=config["seed"],
             skip_missing_target=True,
+            label_source=label_source,
         )
         train_loader: Any = make_loader(train_dataset, config)
     elif data_backend == "dali":
@@ -172,6 +179,7 @@ def build_training_loader(
             std=data["std"],
             seed=int(config["seed"]),
             skip_missing_target=True,
+            label_source=label_source,
             dont_use_mmap=bool(data["dali_dont_use_mmap"]),
             prefetch_queue_depth=int(data["dali_prefetch_queue_depth"]),
         )
@@ -180,11 +188,12 @@ def build_training_loader(
 
     train_sampling = str(data.get("train_sampling", "natural"))
     if train_sampling == "balanced":
-        train_loader = BalancedBinaryLoader(
+        train_loader = BalancedClassLoader(
             train_loader,
             batch_size=int(training["batch_size"]),
             class_counts=counts,
             seed=int(config["seed"]),
+            num_classes=3 if label_source is not None else 2,
         )
     elif train_sampling != "natural":
         raise ValueError(f"unknown training sampling mode: {train_sampling!r}")
@@ -195,6 +204,9 @@ def build_training_loader(
 def make_criterion(
     config: dict[str, Any], counts: dict[int, int], device: torch.device
 ) -> tuple[nn.Module, float]:
+    if classification_mode(config) == "three-class":
+        # CE uses class indices; binary pos_weight has no meaning here.
+        return nn.CrossEntropyLoss(ignore_index=-1), 1.0
     setting = config["loss"]["pos_weight"]
     if setting == "auto":
         if config["data"].get("train_sampling", "natural") == "balanced":
@@ -283,12 +295,21 @@ def train_target(
     run_started = time.perf_counter()
     data = config["data"]
     training = config["training"]
+    three_class = classification_mode(config) == "three-class"
+    label_source = build_label_source(config, target)
+    if three_class:
+        config["checkpoint"].update(primary_metric="val_loss", secondary_metric="val_loss", mode="min")
+        data["extra_parquet_dir"] = str(label_source.path.parent)
     train_loader, counts, data_backend, train_sampling = build_training_loader(
-        target, config, args.data_dir, device
+        target, config, args.data_dir, device, label_source
     )
     validation_counts = count_target_values(
-        args.data_dir, data["validation_split"], target
+        args.data_dir, data["validation_split"], target, label_source
     )
+    train_patients = sum(count for label, count in counts.items() if label >= 0)
+    validation_patients = sum(count for label, count in validation_counts.items() if label >= 0)
+    if not train_patients or not validation_patients:
+        raise ValueError(f"{target}: training and validation must each contain labeled patients")
     if data_backend == "torchvision":
         eval_transform = build_eval_transform(
             data["image_size"], data["mean"], data["std"]
@@ -299,6 +320,7 @@ def train_target(
             target,
             transform=eval_transform,
             skip_missing_target=True,
+            label_source=label_source,
         )
         validation_loader = make_loader(validation_dataset, config)
     elif data_backend == "dali":
@@ -324,6 +346,7 @@ def train_target(
             mode="pairs",
             batch_size=int(training["batch_size"]),
             skip_missing_target=True,
+            label_source=label_source,
             **dali_common,
         )
     model = FundusClassifier(
@@ -341,6 +364,7 @@ def train_target(
         lora_rank=config["model"]["lora_rank"],
         lora_alpha=config["model"]["lora_alpha"],
         lora_dropout=config["model"]["lora_dropout"],
+        num_classes=3 if three_class else 2,
     ).to(device)
     criterion, pos_weight = make_criterion(config, counts, device)
     optimizer = build_optimizer(
@@ -365,16 +389,16 @@ def train_target(
             len(validation_loader)
             if data_backend == "dali"
             else math.ceil(
-                (validation_counts[0] + validation_counts[1]) / batch_size
+                validation_patients / batch_size
             )
         )
     elif data_backend == "dali":
         train_batches = len(train_loader)
         validation_batches = len(validation_loader)
     else:
-        train_batches = math.ceil(2 * (counts[0] + counts[1]) / batch_size)
+        train_batches = math.ceil(2 * train_patients / batch_size)
         validation_batches = math.ceil(
-            (validation_counts[0] + validation_counts[1]) / batch_size
+            validation_patients / batch_size
         )
     checkpoint_config = json.loads(json.dumps(config))
     (target_dir / "run_config.json").write_text(
@@ -385,8 +409,10 @@ def train_target(
         log_path,
         f"[{target}] start device={device} amp={amp_dtype} backend={data_backend} "
         f"train_sampling={train_sampling} "
+        f"classification_mode={classification_mode(config)} "
         f"train_counts={counts} validation_counts={validation_counts} "
-        f"pos_weight={pos_weight:.6g} trainable={trainable:,}/{total:,} "
+        + ("loss=CrossEntropyLoss " if three_class else f"pos_weight={pos_weight:.6g} ")
+        + f"trainable={trainable:,}/{total:,} "
         f"batch_size={batch_size} accumulation_steps="
         f"{training['gradient_accumulation_steps']} output_dir={target_dir}",
     )
@@ -474,7 +500,7 @@ def train_target(
             and math.isfinite(best)
             and abs(score - best) <= float(training["early_stopping_min_delta"])
         )
-        secondary_improved = primary_tied and is_better(
+        secondary_improved = primary_tied and secondary != primary and is_better(
             secondary_score, best_secondary, mode, 0.0
         )
         improved = best_epoch < 0 or primary_improved or secondary_improved
@@ -501,9 +527,12 @@ def train_target(
             "optimizer_state": optimizer.state_dict(),
             "scheduler_state": scheduler.state_dict(),
             "config": checkpoint_config,
-            "threshold": validation_values["threshold"],
+            "threshold": validation_values.get("threshold"),
             "metrics": row,
             "label_counts": counts,
+            "classification_mode": classification_mode(config),
+            "class_names": CLASS_NAMES if three_class else ("normal", "abnormal"),
+            "label_source_parquet": str(label_source.path) if label_source is not None else None,
         }
         log_message(
             log_path,
@@ -548,6 +577,10 @@ def train_target(
 
 def apply_cli_overrides(config: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
     """Apply command-line overrides shared by training and diagnostic tools."""
+    if getattr(args, "classification_mode", None) is not None:
+        config["data"]["classification_mode"] = args.classification_mode
+    if getattr(args, "extra_parquet_dir", None) is not None:
+        config["data"]["extra_parquet_dir"] = str(args.extra_parquet_dir)
     if args.epochs is not None:
         config["training"]["max_epochs"] = args.epochs
     if args.batch_size is not None:
