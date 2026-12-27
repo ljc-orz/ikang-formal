@@ -41,7 +41,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--classification-mode", choices=("binary", "three-class", "regression"))
-    parser.add_argument("--extra-parquet-dir", type=Path, help="Directory containing result_{indicator}.parquet")
+    label_sources = parser.add_mutually_exclusive_group()
+    label_sources.add_argument("--extra-parquet-dir", type=Path, help="Directory containing result_{indicator}.parquet")
+    label_sources.add_argument("--extra-parquet", type=Path, help="Use this exact extra-label Parquet file")
     parser.add_argument("--device", default="auto", help="auto, cpu, cuda, or cuda:N")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--batch-size", type=int)
@@ -304,7 +306,11 @@ def train_target(
     label_source = build_label_source(config, target)
     if three_class or regression:
         config["checkpoint"].update(primary_metric="val_loss", secondary_metric="val_loss", mode="min")
-        data["extra_parquet_dir"] = str(label_source.path.parent)
+        if data.get("extra_parquet"):
+            data["extra_parquet"] = str(label_source.path)
+            data["extra_parquet_dir"] = None
+        else:
+            data["extra_parquet_dir"] = str(label_source.path.parent)
     train_loader, counts, data_backend, train_sampling = build_training_loader(
         target, config, args.data_dir, device, label_source
     )
@@ -587,6 +593,10 @@ def apply_cli_overrides(config: dict[str, Any], args: argparse.Namespace) -> dic
         config["data"]["classification_mode"] = args.classification_mode
     if getattr(args, "extra_parquet_dir", None) is not None:
         config["data"]["extra_parquet_dir"] = str(args.extra_parquet_dir)
+        config["data"]["extra_parquet"] = None
+    if getattr(args, "extra_parquet", None) is not None:
+        config["data"]["extra_parquet"] = str(args.extra_parquet)
+        config["data"]["extra_parquet_dir"] = None
     if args.epochs is not None:
         config["training"]["max_epochs"] = args.epochs
     if args.batch_size is not None:

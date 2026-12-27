@@ -40,8 +40,17 @@ class ThreeClassLabelSource:
     regression = False
     missing_value = -1
 
-    def __init__(self, directory: str | Path, target: str) -> None:
-        self.path = (Path(directory).expanduser() / f"{target}.parquet").resolve(strict=True)
+    def __init__(
+        self, directory: str | Path | None, target: str,
+        *, parquet: str | Path | None = None,
+    ) -> None:
+        if parquet is not None:
+            path = Path(parquet).expanduser()
+        elif directory is not None:
+            path = Path(directory).expanduser() / f"{target}.parquet"
+        else:
+            raise ValueError("provide an extra Parquet file or directory")
+        self.path = path.resolve(strict=True)
         frame = pd.read_parquet(self.path, columns=["uid", "id", *VALUE_COLUMNS])
         keys = frame[["uid", "id"]].astype("string")
         if keys.isna().any().any() or keys.duplicated().any():
@@ -86,7 +95,8 @@ def build_label_source(config: Mapping[str, Any], target: str) -> ThreeClassLabe
     if classification_mode(config) == "binary":
         return None
     directory = config["data"].get("extra_parquet_dir")
-    if not directory:
-        raise ValueError("extra-label modes require --extra-parquet-dir or data.extra_parquet_dir")
+    parquet = config["data"].get("extra_parquet")
+    if not directory and not parquet:
+        raise ValueError("extra-label modes require --extra-parquet-dir or --extra-parquet (or corresponding data config fields)")
     source_type = RegressionLabelSource if classification_mode(config) == "regression" else ThreeClassLabelSource
-    return source_type(directory, target)
+    return source_type(directory, target, parquet=parquet)

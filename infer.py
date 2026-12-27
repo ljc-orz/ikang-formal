@@ -25,7 +25,9 @@ from train import resolve_amp_dtype, resolve_device, set_seed
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
-    parser.add_argument("--extra-parquet-dir", type=Path, help="Override three-class label-source directory recorded in checkpoint")
+    label_sources = parser.add_mutually_exclusive_group()
+    label_sources.add_argument("--extra-parquet-dir", type=Path, help="Override three-class/regression label-source directory")
+    label_sources.add_argument("--extra-parquet", type=Path, help="Use this exact extra-label Parquet file instead of the checkpoint source")
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument(
         "--split",
@@ -197,6 +199,10 @@ def main() -> int:
     regression = classification_mode(config) == "regression"
     if args.extra_parquet_dir is not None:
         data["extra_parquet_dir"] = str(args.extra_parquet_dir)
+        data["extra_parquet"] = None
+    if args.extra_parquet is not None:
+        data["extra_parquet"] = str(args.extra_parquet)
+        data["extra_parquet_dir"] = None
     label_source = build_label_source(config, target)
     backend = args.data_backend or str(data.get("backend", "torchvision"))
     batch_size = int(
