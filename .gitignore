@@ -14,3 +14,4 @@ gt_data/*.pt
 *.pt
 *.npz
 dates/1123-reduced/workspace/.deps/*
+dates/

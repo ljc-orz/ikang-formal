@@ -89,7 +89,7 @@ def main() -> int:
     args.output.write_bytes(decoded)
 
     print(f"Found {len(segments)} base64 segment(s).")
-    print(f"Using segment #{args.index}: {selected}")
+    # print(f"Using segment #{args.index}: {selected}")
     print(f"Wrote {len(decoded)} bytes to: {args.output}")
 
     return 0
