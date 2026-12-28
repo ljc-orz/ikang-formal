@@ -31,6 +31,10 @@ from src.model import FundusClassifier, available_backbones
 from src.labels import CLASS_NAMES, ThreeClassLabelSource, build_label_source, classification_mode
 from src.training import evaluate_paired_eyes, train_one_epoch
 from src.training.optim import build_optimizer, build_scheduler
+from src.training.regression import (
+    REGRESSION_LOSSES,
+    regression_target_transform,
+)
 from src.utils import json_safe
 
 
@@ -41,6 +45,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--classification-mode", choices=("binary", "three-class", "regression"))
+    parser.add_argument(
+        "--regression-loss",
+        choices=REGRESSION_LOSSES,
+        help="Regression objective. Defaults to training.regression_loss in the config.",
+    )
     label_sources = parser.add_mutually_exclusive_group()
     label_sources.add_argument("--extra-parquet-dir", type=Path, help="Directory containing result_{indicator}.parquet")
     label_sources.add_argument("--extra-parquet", type=Path, help="Use this exact extra-label Parquet file")
@@ -209,6 +218,10 @@ def make_criterion(
     config: dict[str, Any], counts: dict[int, int], device: torch.device
 ) -> tuple[nn.Module, float]:
     if classification_mode(config) == "regression":
+        loss_name = str(config["training"].get("regression_loss", "smoothl1"))
+        regression_target_transform(loss_name)
+        if loss_name == "mse":
+            return nn.MSELoss(), 1.0
         return nn.SmoothL1Loss(beta=1.0), 1.0
     if classification_mode(config) == "three-class":
         # CE uses class indices; binary pos_weight has no meaning here.
@@ -303,6 +316,13 @@ def train_target(
     training = config["training"]
     three_class = classification_mode(config) == "three-class"
     regression = classification_mode(config) == "regression"
+    target_transform = (
+        regression_target_transform(
+            str(training.get("regression_loss", "smoothl1"))
+        )
+        if regression
+        else "identity"
+    )
     label_source = build_label_source(config, target)
     if three_class or regression:
         config["checkpoint"].update(primary_metric="val_loss", secondary_metric="val_loss", mode="min")
@@ -422,7 +442,13 @@ def train_target(
         f"train_sampling={train_sampling} "
         f"classification_mode={classification_mode(config)} "
         f"train_counts={counts} validation_counts={validation_counts} "
-        + ("loss=SmoothL1Loss " if regression else "loss=CrossEntropyLoss " if three_class else f"pos_weight={pos_weight:.6g} ")
+        + (
+            f"regression_loss={training.get('regression_loss', 'smoothl1')} "
+            if regression
+            else "loss=CrossEntropyLoss "
+            if three_class
+            else f"pos_weight={pos_weight:.6g} "
+        )
         + f"trainable={trainable:,}/{total:,} "
         f"batch_size={batch_size} accumulation_steps="
         f"{training['gradient_accumulation_steps']} output_dir={target_dir}",
@@ -474,6 +500,7 @@ def train_target(
             progress_desc=f"{target} train {epoch_number}/{max_epochs}",
             total_batches=train_batches,
             no_usex=args.no_usex,
+            regression_transform=target_transform,
         )
         train_seconds = time.perf_counter() - train_started
         log_message(
@@ -491,6 +518,7 @@ def train_target(
             progress_desc=f"{target} validation {epoch_number}/{max_epochs}",
             total_batches=validation_batches,
             no_usex=args.no_usex,
+            regression_transform=target_transform,
         )
         validation_seconds = time.perf_counter() - validation_started
         row: dict[str, Any] = {"epoch": epoch_number}
@@ -544,6 +572,8 @@ def train_target(
             "classification_mode": classification_mode(config),
             "class_names": None if regression else CLASS_NAMES if three_class else ("normal", "abnormal"),
             "target_normalization": "(itemresult - normallowvalue) / (normalhighvalue - normallowvalue)" if regression else None,
+            "regression_loss": str(training.get("regression_loss", "smoothl1")) if regression else None,
+            "regression_target_transform": target_transform if regression else None,
             "label_source_parquet": str(label_source.path) if label_source is not None else None,
         }
         log_message(
@@ -591,6 +621,8 @@ def apply_cli_overrides(config: dict[str, Any], args: argparse.Namespace) -> dic
     """Apply command-line overrides shared by training and diagnostic tools."""
     if getattr(args, "classification_mode", None) is not None:
         config["data"]["classification_mode"] = args.classification_mode
+    if getattr(args, "regression_loss", None) is not None:
+        config["training"]["regression_loss"] = args.regression_loss
     if getattr(args, "extra_parquet_dir", None) is not None:
         config["data"]["extra_parquet_dir"] = str(args.extra_parquet_dir)
         config["data"]["extra_parquet"] = None

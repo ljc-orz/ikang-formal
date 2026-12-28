@@ -20,6 +20,11 @@ from src.labels import RegressionLabelSource, make_regression_targets
 from src.data import FundusWebDataset, PairedFundusWebDataset, count_target_values
 from src.data.dali_webdataset import DaliFundusLoader
 from src.training import evaluate_paired_eyes, regression_metrics
+from src.training.regression import (
+    inverse_regression_prediction,
+    regression_target_transform,
+    transform_regression_target,
+)
 from tests.test_three_class_workflow import make_fixture, tiny_backbone
 
 
@@ -73,6 +78,50 @@ class RegressionWorkflowTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["rmse"], np.sqrt(.5))
         self.assertEqual(metrics["r2"], .5)
         self.assertTrue(np.isnan(regression_metrics(np.array([1.]), np.array([2.]))["r2"]))
+
+    def test_signed_log1p_round_trip_and_validation_metrics_use_original_scale(self):
+        target = torch.tensor([-1.0, 0.5, 32.325])
+        transformed = transform_regression_target(target, "signed_log1p")
+        torch.testing.assert_close(
+            inverse_regression_prediction(transformed, "signed_log1p"), target
+        )
+
+        class EncodedPrediction(nn.Module):
+            def forward(self, image, age, sex):
+                return image[:, 0, 0, 0]
+
+        labels = torch.tensor([-1.0, 0.5, 32.325])
+        transformed_labels = transform_regression_target(labels, "signed_log1p")
+        left = transformed_labels.clone()
+        right = transformed_labels.clone()
+        batch = (
+            left[:, None, None, None],
+            right[:, None, None, None],
+            torch.ones(3),
+            torch.zeros(3),
+            labels,
+            [0, 1, 2],
+        )
+        metrics, predictions = evaluate_paired_eyes(
+            EncodedPrediction(),
+            [batch],
+            nn.SmoothL1Loss(beta=1.0),
+            torch.device("cpu"),
+            None,
+            regression_transform="signed_log1p",
+        )
+        self.assertAlmostEqual(metrics["mae"], 0.0, places=5)
+        self.assertAlmostEqual(metrics["rmse"], 0.0, places=5)
+        np.testing.assert_allclose(predictions["prediction"], labels.numpy(), rtol=1e-5)
+
+    def test_regression_loss_selection(self):
+        config = {"data": {"classification_mode": "regression"}, "training": {"regression_loss": "mse"}}
+        criterion, _ = train.make_criterion(config, {-1: 0, 0: 2}, torch.device("cpu"))
+        self.assertIsInstance(criterion, nn.MSELoss)
+        config["training"]["regression_loss"] = "smoothl1+signed_log1p"
+        criterion, _ = train.make_criterion(config, {-1: 0, 0: 2}, torch.device("cpu"))
+        self.assertIsInstance(criterion, nn.SmoothL1Loss)
+        self.assertEqual(regression_target_transform("smoothl1+signed_log1p"), "signed_log1p")
 
     def test_train_checkpoint_infer_and_seed_evaluation(self):
         with TemporaryDirectory() as directory, patch("src.model.fundus_classifier.build_backbone", side_effect=tiny_backbone):

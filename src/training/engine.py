@@ -21,6 +21,10 @@ from rich.progress import (
 from torch import nn
 
 from .metrics import binary_metrics, multiclass_metrics, regression_metrics
+from .regression import (
+    inverse_regression_prediction,
+    transform_regression_target,
+)
 
 
 def _autocast(device: torch.device, amp_dtype: torch.dtype | None):
@@ -97,6 +101,7 @@ def train_one_epoch(
     progress_desc: str | None = None,
     total_batches: int | None = None,
     no_usex: bool = False,
+    regression_transform: str = "identity",
 ) -> dict[str, float]:
     model.train()
     optimizer.zero_grad(set_to_none=True)
@@ -106,7 +111,7 @@ def train_one_epoch(
     sample_count = 0
     pending = 0
     three_class = isinstance(criterion, nn.CrossEntropyLoss)
-    regression = isinstance(criterion, nn.SmoothL1Loss)
+    regression = isinstance(criterion, (nn.SmoothL1Loss, nn.MSELoss))
 
     progress_batches = _progress_batches(loader, progress_desc, max_batches, total_batches)
     for progress, task_id, (images, ages, sexes, labels) in progress_batches:
@@ -118,7 +123,12 @@ def train_one_epoch(
         labels = labels.to(device, dtype=torch.long if three_class else torch.float32, non_blocking=True)
         with _autocast(device, amp_dtype):
             logits = model(images, ages, sexes)
-            loss = criterion(logits, labels)
+            loss_targets = (
+                transform_regression_target(labels, regression_transform)
+                if regression
+                else labels
+            )
+            loss = criterion(logits, loss_targets)
         scaler.scale(loss / accumulation_steps).backward()
         pending += 1
         if pending == accumulation_steps:
@@ -130,6 +140,8 @@ def train_one_epoch(
         sample_count += batch_size
         targets.append(labels.detach().cpu().numpy())
         scores = logits.detach().float()
+        if regression:
+            scores = inverse_regression_prediction(scores, regression_transform)
         probabilities.append((scores if regression else scores.softmax(dim=1) if three_class else scores.sigmoid()).cpu().numpy())
         progress.update(
             task_id,
@@ -167,11 +179,12 @@ def evaluate_paired_eyes(
     progress_desc: str | None = None,
     total_batches: int | None = None,
     no_usex: bool = False,
+    regression_transform: str = "identity",
 ) -> tuple[dict[str, float], dict[str, Any]]:
     """Predict each eye independently and calculate metrics from their mean."""
     model.eval()
     three_class = isinstance(criterion, nn.CrossEntropyLoss)
-    regression = isinstance(criterion, nn.SmoothL1Loss)
+    regression = isinstance(criterion, (nn.SmoothL1Loss, nn.MSELoss))
     targets: list[np.ndarray] = []
     left_probabilities: list[np.ndarray] = []
     right_probabilities: list[np.ndarray] = []
@@ -194,9 +207,14 @@ def evaluate_paired_eyes(
             left_logits = model(left, ages, sexes)
             right_logits = model(right, ages, sexes)
             if valid.any():
+                loss_targets = (
+                    transform_regression_target(labels[valid], regression_transform)
+                    if regression
+                    else labels[valid]
+                )
                 loss = 0.5 * (
-                    criterion(left_logits[valid], labels[valid])
-                    + criterion(right_logits[valid], labels[valid])
+                    criterion(left_logits[valid], loss_targets)
+                    + criterion(right_logits[valid], loss_targets)
                 )
             else:
                 loss = None
@@ -208,6 +226,9 @@ def evaluate_paired_eyes(
         targets.append(labels.cpu().numpy())
         left_scores = left_logits.float()
         right_scores = right_logits.float()
+        if regression:
+            left_scores = inverse_regression_prediction(left_scores, regression_transform)
+            right_scores = inverse_regression_prediction(right_scores, regression_transform)
         left_probabilities.append((left_scores if regression else left_scores.softmax(dim=1) if three_class else left_scores.sigmoid()).cpu().numpy())
         right_probabilities.append((right_scores if regression else right_scores.softmax(dim=1) if three_class else right_scores.sigmoid()).cpu().numpy())
         patient_ids.extend(str(item) for item in ids)

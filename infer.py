@@ -19,6 +19,10 @@ from src.data import (
 from src.model import FundusClassifier
 from src.labels import CLASS_NAMES, ThreeClassLabelSource, build_label_source, classification_mode
 from src.training import infer_paired_logits
+from src.training.regression import (
+    inverse_regression_prediction,
+    regression_target_transform,
+)
 from train import resolve_amp_dtype, resolve_device, set_seed
 
 
@@ -197,6 +201,13 @@ def main() -> int:
     data = config["data"]
     three_class = classification_mode(config) == "three-class"
     regression = classification_mode(config) == "regression"
+    target_transform = (
+        regression_target_transform(
+            str(config["training"].get("regression_loss", "smoothl1"))
+        )
+        if regression
+        else "identity"
+    )
     if args.extra_parquet_dir is not None:
         data["extra_parquet_dir"] = str(args.extra_parquet_dir)
         data["extra_parquet"] = None
@@ -250,6 +261,8 @@ def main() -> int:
             return_labels=three_class or regression,
         )
         source_rows, logits = result[:2]
+        if regression:
+            logits = inverse_regression_prediction(logits, target_transform)
         validate_source_rows(
             source_rows,
             manifest=manifest,
@@ -281,6 +294,8 @@ def main() -> int:
                 "valid_label": torch.isfinite(result[2]),
                 "label_source_parquet": str(label_source.path),
                 "target_normalization": "(itemresult - normallowvalue) / (normalhighvalue - normallowvalue)",
+                "regression_loss": str(config["training"].get("regression_loss", "smoothl1")),
+                "regression_target_transform": target_transform,
             }
         atomic_save(
             {

@@ -30,6 +30,7 @@ model:
   lora_dropout: 0.0
 
 training:
+  regression_loss: smoothl1
   max_epochs: 30
   batch_size: 128
   gradient_accumulation_steps: 2
